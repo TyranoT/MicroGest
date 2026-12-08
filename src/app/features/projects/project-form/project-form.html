@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="submit()" (keydown.escape)="cancelled.emit()"
+    class="flex flex-col gap-3 rounded-xl bg-violet-50 p-4 text-violet-950 shadow-xl">
+    <label class="flex items-center gap-2">
+        <input formControlName="name" aria-label="Nome" title="Nome" placeholder="MicroGest" maxlength="40"
+            class="field flex-1">
+        @if (error()?.field === 'name') {
+            <span class="text-red-600" [title]="error()!.text" [attr.aria-label]="error()!.text">⚠</span>
+        }
+    </label>
+
+    <label class="flex items-center gap-2">
+        <input formControlName="key" aria-label="Chave" title="Chave: 2 a 5 letras" placeholder="MG" maxlength="5"
+            class="field w-24 uppercase font-mono font-bold disabled:opacity-50">
+        @if (error()?.field === 'key') {
+            <span class="text-red-600" [title]="error()!.text" [attr.aria-label]="error()!.text">⚠</span>
+        }
+    </label>
+
+    <div class="flex gap-2" role="radiogroup" aria-label="Cor">
+        @for (color of colors; track color) {
+            <button type="button" (click)="form.controls.color.setValue(color)"
+                class="size-6 rounded-md ring-offset-2 ring-offset-violet-50"
+                [class.ring-2]="form.controls.color.value === color" [class.ring-violet-700]="form.controls.color.value === color"
+                [style.background]="color" role="radio" [attr.aria-checked]="form.controls.color.value === color"
+                [attr.aria-label]="'Cor ' + color" [title]="color"></button>
+        }
+    </div>
+
+    <div class="flex justify-end gap-2">
+        <button type="button" (click)="cancelled.emit()" class="btn-ghost" aria-label="Cancelar" title="Cancelar">✕</button>
+        <button type="submit" class="btn-primary" aria-label="Salvar projeto" title="Salvar projeto">✓</button>
+    </div>
+</form>

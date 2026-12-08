@@ -1,8 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { IssueService } from '../../core/issues/issue.service';
+import { Project } from '../../core/models';
+import { ProjectService } from '../../core/projects/project.service';
+import { ProjectForm } from './project-form/project-form';
+
+/** `null`: formulário fechado; `'new'`: criando; `Project`: editando. */
+type FormState = null | 'new' | Project;
 
 @Component({
   selector: 'app-projects',
+  imports: [RouterLink, ProjectForm],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })
-export class Projects {}
+export class Projects {
+  private readonly router = inject(Router);
+  private readonly issues = inject(IssueService);
+  protected readonly projectService = inject(ProjectService);
+
+  protected readonly projects = this.projectService.projects;
+  protected readonly form = signal<FormState>(null);
+
+  protected editing(project: Project): boolean {
+    const form = this.form();
+    return typeof form === 'object' && form?.id === project.id;
+  }
+
+  protected onSaved(project: Project): void {
+    const wasNew = this.form() === 'new';
+    this.form.set(null);
+    if (wasNew) this.router.navigate(['/p', project.key, 'board']);
+  }
+
+  protected remove(project: Project): void {
+    const count = this.issues.forProject(project.id)().length;
+    if (confirm(`Excluir ${project.key} e ${count} issue(s)?`)) {
+      this.projectService.remove(project.id);
+    }
+  }
+}

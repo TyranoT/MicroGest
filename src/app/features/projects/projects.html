@@ -1,1 +1,39 @@
-<section class="p-6 text-white">☰</section>
+<section class="p-6 text-white">
+    @if (projects().length === 0 && form() === null) {
+        <div class="flex h-[60vh] items-center justify-center">
+            <button type="button" (click)="form.set('new')"
+                class="size-28 rounded-2xl border-2 border-dashed border-violet-300 text-6xl text-violet-200 hover:bg-white/10"
+                aria-label="Criar primeiro projeto" title="Criar primeiro projeto">＋</button>
+        </div>
+    } @else {
+        <div class="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))]">
+            @for (project of projects(); track project.id) {
+                @if (editing(project)) {
+                    <app-project-form [project]="project" (saved)="onSaved($event)" (cancelled)="form.set(null)" />
+                } @else {
+                    <div class="group relative rounded-xl bg-black/20 hover:bg-black/30" [attr.data-project]="project.key">
+                        <a [routerLink]="['/p', project.key, 'board']" class="flex flex-col gap-2 p-4" [title]="project.name">
+                            <span class="h-1.5 w-10 rounded-full" [style.background]="project.color"></span>
+                            <span class="font-mono text-2xl font-bold">{{ project.key }}</span>
+                            <span class="truncate text-sm opacity-70">{{ project.name }}</span>
+                        </a>
+                        <div class="absolute right-2 top-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+                            <button type="button" (click)="form.set(project)" class="icon-btn"
+                                [attr.aria-label]="'Editar ' + project.key" title="Editar">✎</button>
+                            <button type="button" (click)="remove(project)" class="icon-btn"
+                                [attr.aria-label]="'Excluir ' + project.key" title="Excluir">🗑</button>
+                        </div>
+                    </div>
+                }
+            }
+
+            @if (form() === 'new') {
+                <app-project-form (saved)="onSaved($event)" (cancelled)="form.set(null)" />
+            } @else {
+                <button type="button" (click)="form.set('new')"
+                    class="min-h-28 rounded-xl border-2 border-dashed border-white/20 text-3xl opacity-60 hover:opacity-100 hover:bg-white/5"
+                    aria-label="Novo projeto" title="Novo projeto">＋</button>
+            }
+        </div>
+    }
+</section>
