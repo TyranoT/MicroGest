@@ -4,11 +4,13 @@ import { provideRouter } from '@angular/router';
 import { ProjectService } from '../../../../core/projects/project.service';
 import { provideFakeStorage } from '../../../../core/testing/fake-storage-repository';
 import { UiState } from '../../../../core/ui/ui-state';
+import { IssueDialog } from '../../../../features/issue-dialog/issue-dialog.service';
 import { Header } from './header';
 
 describe('Header', () => {
   const currentKey = signal<string | null>(null);
   const query = signal('');
+  const dialog = { openCreate: vi.fn(), openEdit: vi.fn() };
 
   async function render() {
     await TestBed.configureTestingModule({
@@ -17,6 +19,7 @@ describe('Header', () => {
         provideRouter([]),
         provideFakeStorage().provider,
         { provide: UiState, useValue: { currentKey, query } },
+        { provide: IssueDialog, useValue: dialog },
       ],
     }).compileComponents();
     TestBed.inject(ProjectService).create({ name: 'MicroGest', key: 'MG', color: '#f472b6' });
@@ -28,6 +31,7 @@ describe('Header', () => {
   beforeEach(() => {
     currentKey.set(null);
     query.set('');
+    dialog.openCreate.mockReset();
   });
 
   it('não tem mais os links Dashboard/Servers/Monitoring', async () => {
@@ -53,5 +57,12 @@ describe('Header', () => {
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
     expect(query()).toBe('rota');
+  });
+
+  it('o ＋ abre o modal de criação no projeto atual', async () => {
+    currentKey.set('MG');
+    const { el } = await render();
+    (el.querySelector('[aria-label="Nova issue"]') as HTMLButtonElement).click();
+    expect(dialog.openCreate).toHaveBeenCalledWith('MG');
   });
 });

@@ -1,0 +1,11 @@
+<div class="field flex flex-wrap items-center gap-1">
+    @for (label of labels(); track label) {
+        <span class="flex items-center gap-1 rounded px-1.5 text-xs" [class]="label | labelColor">
+            #{{ label }}
+            <button type="button" (click)="remove(label)" class="opacity-60 hover:opacity-100"
+                [attr.aria-label]="'Remover ' + label" title="Remover">✕</button>
+        </span>
+    }
+    <input (keydown)="onKeydown($event)" class="min-w-20 flex-1 bg-transparent text-sm outline-none"
+        aria-label="Etiquetas" title="Etiquetas: Enter para adicionar" placeholder="#">
+</div>

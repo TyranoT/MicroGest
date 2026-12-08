@@ -6,6 +6,7 @@ import { IssueStatus, STATUSES } from '../../core/models';
 import { ProjectService } from '../../core/projects/project.service';
 import { UiState } from '../../core/ui/ui-state';
 import { STATUS_META } from '../../shared/issue-meta';
+import { IssueDialog } from '../issue-dialog/issue-dialog.service';
 import { IssueCard } from './issue-card/issue-card';
 
 @Component({
@@ -18,6 +19,7 @@ export class Board {
   private readonly projects = inject(ProjectService);
   private readonly issueService = inject(IssueService);
   private readonly ui = inject(UiState);
+  private readonly issueDialog = inject(IssueDialog);
 
   /** Chave do projeto, vinda da rota /p/:key/board. */
   readonly key = input.required<string>();
@@ -40,11 +42,11 @@ export class Board {
     this.issueService.move(event.item.data as string, status, event.currentIndex);
   }
 
-  protected openIssue(_id: string): void {
-    // Ligado ao modal de issue na Task 8.
+  protected openIssue(id: string): void {
+    this.issueDialog.openEdit(id);
   }
 
-  protected newIssue(_status: IssueStatus): void {
-    // Ligado ao modal de issue na Task 8.
+  protected newIssue(status: IssueStatus): void {
+    this.issueDialog.openCreate(this.key(), status);
   }
 }

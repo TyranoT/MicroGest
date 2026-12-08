@@ -6,6 +6,7 @@ import { Issue } from '../../core/models';
 import { ProjectService } from '../../core/projects/project.service';
 import { provideFakeStorage } from '../../core/testing/fake-storage-repository';
 import { UiState } from '../../core/ui/ui-state';
+import { IssueDialog } from '../issue-dialog/issue-dialog.service';
 import { Board } from './board';
 
 describe('Board', () => {
@@ -14,6 +15,7 @@ describe('Board', () => {
   let issues: IssueService;
   let ui: UiState;
   let pid: string;
+  const dialog = { openCreate: vi.fn(), openEdit: vi.fn() };
 
   const base: IssueInput = { title: '', description: '', type: 'task', priority: 'medium', status: 'todo', labels: [] };
 
@@ -24,9 +26,11 @@ describe('Board', () => {
   }
 
   beforeEach(async () => {
+    dialog.openCreate.mockReset();
+    dialog.openEdit.mockReset();
     TestBed.configureTestingModule({
       imports: [Board],
-      providers: [provideRouter([]), provideFakeStorage().provider],
+      providers: [provideRouter([]), provideFakeStorage().provider, { provide: IssueDialog, useValue: dialog }],
     });
     const p = TestBed.inject(ProjectService).create({ name: 'MicroGest', key: 'MG', color: '#f472b6' });
     if (!p.ok) throw new Error('setup');
@@ -92,11 +96,16 @@ describe('Board', () => {
     expect(cardTitles('todo')).toEqual([]);
   });
 
-  it('clicar no card emite a abertura da issue', async () => {
+  it('clicar no card abre o modal de edição', async () => {
     const a = add('a');
     await fixture.whenStable();
-    const open = vi.spyOn(fixture.componentInstance as never as { openIssue: (id: string) => void }, 'openIssue');
     (column('todo').querySelector('[data-issue]') as HTMLElement).click();
-    expect(open).toHaveBeenCalledWith(a.id);
+    expect(dialog.openEdit).toHaveBeenCalledWith(a.id);
+  });
+
+  it('o ＋ da coluna abre o modal de criação no projeto', async () => {
+    await fixture.whenStable();
+    (column('todo').querySelector('[aria-label="Nova issue"]') as HTMLElement).click();
+    expect(dialog.openCreate).toHaveBeenCalledWith('MG', 'todo');
   });
 });

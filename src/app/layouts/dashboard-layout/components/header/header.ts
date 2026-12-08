@@ -3,6 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectService } from '../../../../core/projects/project.service';
 import { UiState } from '../../../../core/ui/ui-state';
+import { IssueDialog } from '../../../../features/issue-dialog/issue-dialog.service';
 
 @Component({
   imports: [RouterLink, CdkMenuTrigger, CdkMenu, CdkMenuItem],
@@ -13,6 +14,7 @@ import { UiState } from '../../../../core/ui/ui-state';
 export class Header {
   protected readonly ui = inject(UiState);
   private readonly projectService = inject(ProjectService);
+  private readonly issueDialog = inject(IssueDialog);
 
   protected readonly projects = this.projectService.projects;
   protected readonly current = computed(() => {
@@ -25,6 +27,7 @@ export class Header {
   }
 
   protected newIssue(): void {
-    // Ligado ao modal de issue na Task 8.
+    const key = this.ui.currentKey();
+    if (key) this.issueDialog.openCreate(key);
   }
 }

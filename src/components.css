@@ -59,3 +59,8 @@
 .icon-btn:hover {
     background: rgb(255 255 255 / 0.3);
 }
+
+/* Fundo escurecido do modal de issue (CDK Dialog). */
+.issue-dialog-backdrop {
+    background: rgb(15 5 40 / 0.6);
+}

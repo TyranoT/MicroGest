@@ -1,0 +1,59 @@
+<form [formGroup]="form" (ngSubmit)="save()" (keydown.control.enter)="save()"
+    class="flex flex-col gap-4 rounded-2xl bg-violet-50 p-5 text-violet-950 shadow-2xl">
+    <header class="flex items-center gap-2">
+        <span class="text-lg" [class]="typeMeta().colorClass" [title]="typeMeta().label">{{ typeMeta().symbol }}</span>
+        <span class="font-mono font-semibold">{{ key ?? '＋' }}</span>
+        <span class="flex-1"></span>
+        <button type="button" (click)="close()" class="btn-ghost" aria-label="Fechar" title="Fechar (Esc)">✕</button>
+    </header>
+
+    <div class="flex items-center gap-2">
+        <input formControlName="title" class="field flex-1 text-lg font-semibold" cdkFocusInitial
+            aria-label="Título" title="Título" placeholder="…" maxlength="200">
+        @if (form.controls.title.dirty && form.controls.title.invalid) {
+            <span class="text-red-600" title="Título obrigatório" aria-label="Título obrigatório">⚠</span>
+        }
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+        <div class="choice-group" role="group" aria-label="Tipo">
+            @for (option of typeOptions; track option.value) {
+                <button type="button" (click)="form.controls.type.setValue(option.value)"
+                    [attr.aria-pressed]="form.controls.type.value === option.value"
+                    [attr.aria-label]="option.meta.label" [title]="option.meta.label"
+                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+            }
+        </div>
+        <div class="choice-group" role="group" aria-label="Prioridade">
+            @for (option of priorityOptions; track option.value) {
+                <button type="button" (click)="form.controls.priority.setValue(option.value)"
+                    [attr.aria-pressed]="form.controls.priority.value === option.value"
+                    [attr.aria-label]="option.meta.label" [title]="option.meta.label"
+                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+            }
+        </div>
+        <div class="choice-group" role="group" aria-label="Status">
+            @for (option of statusOptions; track option.value) {
+                <button type="button" (click)="form.controls.status.setValue(option.value)"
+                    [attr.aria-pressed]="form.controls.status.value === option.value"
+                    [attr.aria-label]="option.meta.label" [title]="option.meta.label"
+                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+            }
+        </div>
+    </div>
+
+    <app-label-input [(labels)]="labels" />
+
+    <textarea formControlName="description" rows="6" class="field resize-y text-sm"
+        aria-label="Descrição" title="Descrição" placeholder="¶"></textarea>
+
+    <footer class="flex items-center">
+        @if (isEdit) {
+            <button type="button" (click)="remove()" class="btn-ghost text-red-600"
+                aria-label="Excluir issue" title="Excluir issue">🗑</button>
+        }
+        <span class="flex-1"></span>
+        <button type="submit" class="btn-primary" [disabled]="form.invalid"
+            aria-label="Salvar" title="Salvar (Ctrl+Enter)">✓</button>
+    </footer>
+</form>
