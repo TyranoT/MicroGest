@@ -1,1 +1,17 @@
 @import 'tailwindcss';
+
+@theme {
+    --font-roboto: var(--font-roboto);
+    --font-roboto-mono: var(--font-roboto-mono);
+    --font-poppins: var(--font-poppins);
+}
+
+:root {
+    --font-roboto: 'Roboto', sans-serif;
+    --font-roboto-mono: 'Roboto Mono', monospace;
+    --font-poppins: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
