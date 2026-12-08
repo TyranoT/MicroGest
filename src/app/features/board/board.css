@@ -1,0 +1,13 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.cdk-drag-preview {
+    transform: rotate(2deg);
+}
+
+.cdk-drag-animating,
+.drop-zone.cdk-drop-list-dragging app-issue-card:not(.cdk-drag-placeholder) {
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
