@@ -110,4 +110,11 @@ describe('Projects', () => {
     await click('Excluir MG');
     expect(projects.byKey('MG')).toBeDefined();
   });
+
+  it('os campos do formulário usam o Input do Spartan', async () => {
+    await render();
+    await click('Criar primeiro projeto');
+    expect(byLabel('Nome')?.getAttribute('data-slot')).toBe('input');
+    expect(byLabel('Salvar projeto')?.getAttribute('data-slot')).toBe('button');
+  });
 });

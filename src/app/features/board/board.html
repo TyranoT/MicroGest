@@ -1,5 +1,5 @@
 @if (project(); as project) {
-    <section class="flex h-full gap-3 p-4 text-white" cdkDropListGroup>
+    <section class="flex h-full gap-3 p-4" cdkDropListGroup>
         @for (column of columns(); track column.status) {
             <div class="flex min-w-56 flex-1 flex-col rounded-xl bg-black/20" [attr.data-status]="column.status">
                 <header class="flex items-center justify-between px-3 py-2 text-sm">
@@ -19,9 +19,8 @@
                     }
 
                     @if (column.status === 'todo' && !dragDisabled()) {
-                        <button type="button" (click)="newIssue('todo')"
-                            class="rounded-lg py-1.5 text-lg opacity-40 hover:bg-white/10 hover:opacity-100"
-                            aria-label="Nova issue" title="Nova issue">＋</button>
+                        <button hlmBtn variant="ghost" type="button" (click)="newIssue('todo')" class="opacity-50 hover:opacity-100"
+                            aria-label="Nova issue" title="Nova issue"><ng-icon name="lucidePlus" /></button>
                     }
                 </div>
             </div>

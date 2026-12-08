@@ -1,5 +1,5 @@
 @if (project(); as project) {
-    <section class="p-4 text-white">
+    <section class="p-4">
         @if (rows().length || hasQuery()) {
             <div class="overflow-x-auto rounded-xl bg-black/20">
                 <table class="w-full text-sm">
@@ -7,20 +7,20 @@
                         <tr>
                             <th class="w-8"><span title="Tipo" aria-label="Tipo">◆</span></th>
                             <th class="w-20">
-                                <button type="button" (click)="sortBy('number')" aria-label="Ordenar por chave" title="Chave">#{{ sortIndicator('number') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('number')" aria-label="Ordenar por chave" title="Chave">#{{ sortIndicator('number') }}</button>
                             </th>
                             <th class="w-1/2">
-                                <button type="button" (click)="sortBy('title')" aria-label="Ordenar por título" title="Título">Aa{{ sortIndicator('title') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('title')" aria-label="Ordenar por título" title="Título">Aa{{ sortIndicator('title') }}</button>
                             </th>
                             <th class="w-10">
-                                <button type="button" (click)="sortBy('status')" aria-label="Ordenar por status" title="Status">◐{{ sortIndicator('status') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('status')" aria-label="Ordenar por status" title="Status">◐{{ sortIndicator('status') }}</button>
                             </th>
                             <th class="w-10">
-                                <button type="button" (click)="sortBy('priority')" aria-label="Ordenar por prioridade" title="Prioridade">⇅{{ sortIndicator('priority') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('priority')" aria-label="Ordenar por prioridade" title="Prioridade">⇅{{ sortIndicator('priority') }}</button>
                             </th>
                             <th><span title="Etiquetas" aria-label="Etiquetas">#</span></th>
                             <th class="w-16">
-                                <button type="button" (click)="sortBy('updatedAt')" aria-label="Ordenar por atualização" title="Atualizado">⟳{{ sortIndicator('updatedAt') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('updatedAt')" aria-label="Ordenar por atualização" title="Atualizado">⟳{{ sortIndicator('updatedAt') }}</button>
                             </th>
                         </tr>
                     </thead>
@@ -50,9 +50,9 @@
             </div>
         } @else {
             <div class="flex h-[60vh] items-center justify-center">
-                <button type="button" (click)="create()"
-                    class="size-24 rounded-2xl border-2 border-dashed border-violet-300 text-5xl text-violet-200 hover:bg-white/10"
-                    aria-label="Nova issue" title="Nova issue">＋</button>
+                <button hlmBtn variant="outline" type="button" (click)="create()"
+                    class="size-24 rounded-2xl border-2 border-dashed border-violet-300"
+                    aria-label="Nova issue" title="Nova issue"><ng-icon name="lucidePlus" size="44" /></button>
             </div>
         }
     </section>

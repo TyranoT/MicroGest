@@ -1,3 +1,6 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucidePencil, lucidePlus, lucideTrash2 } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IssueService } from '../../core/issues/issue.service';
@@ -9,8 +12,9 @@ import { ProjectForm } from './project-form/project-form';
 type FormState = null | 'new' | Project;
 
 @Component({
+  viewProviders: [provideIcons({ lucidePencil, lucidePlus, lucideTrash2 })],
   selector: 'app-projects',
-  imports: [RouterLink, ProjectForm],
+  imports: [NgIcon, HlmButton, RouterLink, ProjectForm],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

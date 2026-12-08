@@ -1,3 +1,7 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCheck, lucideX } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmInput } from '@spartan-ng/helm/input';
 import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Project } from '../../../core/models';
@@ -13,8 +17,9 @@ const ERROR_TEXT: Record<ProjectError, string> = {
 
 /** Formulário de criar/editar projeto. Sem `project`, cria; com, edita nome e cor. */
 @Component({
+  viewProviders: [provideIcons({ lucideCheck, lucideX })],
   selector: 'app-project-form',
-  imports: [ReactiveFormsModule],
+  imports: [NgIcon, HlmButton, HlmInput, ReactiveFormsModule],
   templateUrl: './project-form.html',
 })
 export class ProjectForm implements OnInit {

@@ -1,9 +1,9 @@
-<div class="field flex flex-wrap items-center gap-1">
+<div class="flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input px-2.5 py-1 shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
     @for (label of labels(); track label) {
         <span class="flex items-center gap-1 rounded px-1.5 text-xs" [class]="label | labelColor">
             #{{ label }}
             <button type="button" (click)="remove(label)" class="opacity-60 hover:opacity-100"
-                [attr.aria-label]="'Remover ' + label" title="Remover">✕</button>
+                [attr.aria-label]="'Remover ' + label" title="Remover"><ng-icon name="lucideX" size="12" /></button>
         </span>
     }
     <input #field (keydown)="onKeydown($event)" (blur)="commit(field)" class="min-w-20 flex-1 bg-transparent text-sm outline-none"

@@ -1,16 +1,20 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideFolderKanban, lucideKanban, lucideList } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UiState } from '../../../../core/ui/ui-state';
 
 interface RailItem {
-  symbol: string;
+  icon: string;
   label: string;
   /** Caminho, ou null quando depende de um projeto aberto e não há nenhum. */
   path: string | null;
 }
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  viewProviders: [provideIcons({ lucideFolderKanban, lucideKanban, lucideList })],
+  imports: [NgIcon, HlmButton, RouterLink, RouterLinkActive],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',
@@ -21,9 +25,9 @@ export class Sidebar {
   protected readonly items = computed<RailItem[]>(() => {
     const key = this.ui.currentKey();
     return [
-      { symbol: '☰', label: 'Projetos', path: '/projects' },
-      { symbol: '▦', label: 'Quadro', path: key ? `/p/${key}/board` : null },
-      { symbol: '≡', label: 'Lista', path: key ? `/p/${key}/list` : null },
+      { icon: 'lucideFolderKanban', label: 'Projetos', path: '/projects' },
+      { icon: 'lucideKanban', label: 'Quadro', path: key ? `/p/${key}/board` : null },
+      { icon: 'lucideList', label: 'Lista', path: key ? `/p/${key}/list` : null },
     ];
   });
 }

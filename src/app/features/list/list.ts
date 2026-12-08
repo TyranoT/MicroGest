@@ -1,3 +1,6 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucidePlus } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { filterIssues } from '../../core/issues/filter-issues';
@@ -24,8 +27,9 @@ const COMPARE: Record<SortKey, (a: Issue, b: Issue) => number> = {
 };
 
 @Component({
+  viewProviders: [provideIcons({ lucidePlus })],
   selector: 'app-list',
-  imports: [DatePipe, LabelColorPipe],
+  imports: [NgIcon, HlmButton, DatePipe, LabelColorPipe],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })

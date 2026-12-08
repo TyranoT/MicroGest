@@ -65,4 +65,16 @@ describe('Header', () => {
     (el.querySelector('[aria-label="Nova issue"]') as HTMLButtonElement).click();
     expect(dialog.openCreate).toHaveBeenCalledWith('MG');
   });
+
+  it('o ＋ é um botão do Spartan', async () => {
+    currentKey.set('MG');
+    const { el } = await render();
+    expect(el.querySelector('[aria-label="Nova issue"]')?.getAttribute('data-slot')).toBe('button');
+  });
+
+  it('a busca usa o Input do Spartan', async () => {
+    currentKey.set('MG');
+    const { el } = await render();
+    expect(el.querySelector('input[type="search"]')?.getAttribute('data-slot')).toBe('input');
+  });
 });

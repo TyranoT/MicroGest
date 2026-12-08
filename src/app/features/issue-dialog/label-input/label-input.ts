@@ -1,11 +1,14 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideX } from '@ng-icons/lucide';
 import { Component, model } from '@angular/core';
 import { normalizeLabels } from '../../../core/issues/normalize-labels';
 import { LabelColorPipe } from '../../../shared/label-color';
 
 /** Campo de etiquetas em chips: Enter ou vírgula adiciona, ✕ ou Backspace remove. */
 @Component({
+  viewProviders: [provideIcons({ lucideX })],
   selector: 'app-label-input',
-  imports: [LabelColorPipe],
+  imports: [NgIcon, LabelColorPipe],
   templateUrl: './label-input.html',
 })
 export class LabelInput {

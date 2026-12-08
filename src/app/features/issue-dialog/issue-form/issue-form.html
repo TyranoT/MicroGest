@@ -1,17 +1,17 @@
 <form [formGroup]="form" (ngSubmit)="save()" (keydown.control.enter)="save()"
-    class="flex flex-col gap-4 rounded-2xl bg-violet-50 p-5 text-violet-950 shadow-2xl">
+    class="surface flex flex-col gap-4 rounded-2xl bg-card p-5 text-card-foreground shadow-2xl">
     <header class="flex items-center gap-2">
         <span class="text-lg" [class]="typeMeta().colorClass" [title]="typeMeta().label">{{ typeMeta().symbol }}</span>
         <span class="font-mono font-semibold">{{ key ?? '＋' }}</span>
         <span class="flex-1"></span>
-        <button type="button" (click)="close()" class="btn-ghost" aria-label="Fechar" title="Fechar (Esc)">✕</button>
+        <button hlmBtn variant="ghost" size="icon" type="button" (click)="close()" aria-label="Fechar" title="Fechar (Esc)"><ng-icon name="lucideX" /></button>
     </header>
 
     <div class="flex items-center gap-2">
-        <input formControlName="title" class="field flex-1 text-lg font-semibold" cdkFocusInitial
+        <input hlmInput formControlName="title" class="text-lg font-semibold md:text-lg" cdkFocusInitial
             aria-label="Título" title="Título" placeholder="…" maxlength="200">
         @if (form.controls.title.dirty && form.controls.title.invalid) {
-            <span class="text-red-600" title="Título obrigatório" aria-label="Título obrigatório">⚠</span>
+            <span class="text-destructive" title="Título obrigatório" aria-label="Título obrigatório">⚠</span>
         }
     </div>
 
@@ -44,16 +44,16 @@
 
     <app-label-input [(labels)]="labels" />
 
-    <textarea formControlName="description" rows="6" class="field resize-y text-sm"
+    <textarea hlmTextarea formControlName="description" rows="6" class="resize-y"
         aria-label="Descrição" title="Descrição" placeholder="¶"></textarea>
 
     <footer class="flex items-center">
         @if (isEdit) {
-            <button type="button" (click)="remove()" class="btn-ghost text-red-600"
-                aria-label="Excluir issue" title="Excluir issue">🗑</button>
+            <button hlmBtn variant="destructive" size="icon" type="button" (click)="remove()"
+                aria-label="Excluir issue" title="Excluir issue"><ng-icon name="lucideTrash2" /></button>
         }
         <span class="flex-1"></span>
-        <button type="submit" class="btn-primary" [disabled]="form.invalid"
-            aria-label="Salvar" title="Salvar (Ctrl+Enter)">✓</button>
+        <button hlmBtn size="icon" type="submit" [disabled]="form.invalid"
+            aria-label="Salvar" title="Salvar (Ctrl+Enter)"><ng-icon name="lucideCheck" /></button>
     </footer>
 </form>

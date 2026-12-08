@@ -1,17 +1,22 @@
 /*
  * Tema do Spartan UI pintado de violeta (identidade do MicroGest).
- * Tema único e escuro: o degradê violeta do <body> continua visível porque --background é transparente.
- * Cards, popovers e o modal são claros (violeta 50) com texto escuro.
+ *
+ * Duas superfícies:
+ * - `:root` / `.surface`: superfícies claras (cards, modal, menus, tooltips) — violeta 50 com texto violeta 950.
+ *   Overlays (dialog, menu, tooltip) são renderizados fora do layout e por isso usam estes valores.
+ * - `.on-violet`: o layout sobre o degradê violeta do <body> — texto branco, realces translúcidos.
+ *   Um `.surface` dentro de `.on-violet` (ex.: card de issue) volta ao tema claro.
  */
-:root {
-  color-scheme: dark;
+:root,
+.surface {
+  color-scheme: light;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --radius: 0.625rem;
 
-  --background: transparent;
-  --foreground: var(--color-white);
+  --background: var(--color-violet-50);
+  --foreground: var(--color-violet-950);
 
   --card: var(--color-violet-50);
   --card-foreground: var(--color-violet-950);
@@ -30,7 +35,7 @@
 
   --border: var(--color-violet-200);
   --input: var(--color-violet-200);
-  --ring: var(--color-violet-300);
+  --ring: var(--color-violet-400);
 
   --chart-1: var(--color-violet-500);
   --chart-2: var(--color-sky-500);
@@ -38,12 +43,34 @@
   --chart-4: var(--color-amber-500);
   --chart-5: var(--color-pink-500);
 
-  --sidebar: transparent;
-  --sidebar-foreground: var(--color-white);
-  --sidebar-primary: var(--color-violet-300);
-  --sidebar-primary-foreground: var(--color-violet-950);
-  --sidebar-accent: rgb(255 255 255 / 0.1);
-  --sidebar-accent-foreground: var(--color-white);
-  --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: var(--color-violet-300);
+  --sidebar: var(--color-violet-50);
+  --sidebar-foreground: var(--color-violet-950);
+  --sidebar-primary: var(--color-violet-600);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-violet-100);
+  --sidebar-accent-foreground: var(--color-violet-950);
+  --sidebar-border: var(--color-violet-200);
+  --sidebar-ring: var(--color-violet-400);
+}
+
+.on-violet {
+  color-scheme: dark;
+  color: var(--foreground);
+
+  --background: transparent;
+  --foreground: var(--color-white);
+
+  --primary: var(--color-violet-300);
+  --primary-foreground: var(--color-violet-950);
+  --secondary: rgb(255 255 255 / 0.15);
+  --secondary-foreground: var(--color-white);
+  --muted: rgb(255 255 255 / 0.12);
+  --muted-foreground: rgb(255 255 255 / 0.65);
+  --accent: rgb(255 255 255 / 0.18);
+  --accent-foreground: var(--color-white);
+  --destructive: var(--color-red-300);
+
+  --border: rgb(255 255 255 / 0.15);
+  --input: rgb(255 255 255 / 0.2);
+  --ring: var(--color-violet-300);
 }

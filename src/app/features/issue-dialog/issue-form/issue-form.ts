@@ -1,3 +1,8 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCheck, lucideTrash2, lucideX } from '@ng-icons/lucide';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
@@ -17,8 +22,9 @@ function options<T extends string>(meta: Record<T, SymbolMeta>): { value: T; met
 }
 
 @Component({
+  viewProviders: [provideIcons({ lucideCheck, lucideTrash2, lucideX })],
   selector: 'app-issue-form',
-  imports: [ReactiveFormsModule, LabelInput],
+  imports: [NgIcon, HlmButton, HlmInput, HlmTextarea, ReactiveFormsModule, LabelInput],
   templateUrl: './issue-form.html',
   styleUrl: './issue-form.css',
 })
