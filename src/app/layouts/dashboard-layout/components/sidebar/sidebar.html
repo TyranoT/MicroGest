@@ -1,1 +1,13 @@
-<p>sidebar works!</p>
+<aside class="flex flex-col items-center gap-2 p-2 h-full w-14 bg-black/20">
+    <a routerLink="/" class="flex p-3 mb-2 border-violet-300 border-2 rounded-lg" aria-label="MicroGest" hlmTooltip="MicroGest"></a>
+
+    @for (item of items(); track item.label) {
+        @if (item.path) {
+            <a hlmBtn variant="ghost" size="icon" [routerLink]="item.path" routerLinkActive="bg-accent"
+                [attr.aria-label]="item.label" [hlmTooltip]="item.label"><ng-icon [name]="item.icon" size="20" /></a>
+        } @else {
+            <button hlmBtn variant="ghost" size="icon" type="button" aria-disabled="true" class="cursor-not-allowed opacity-50 hover:bg-transparent"
+                [attr.aria-label]="item.label" [hlmTooltip]="item.label"><ng-icon [name]="item.icon" size="20" /></button>
+        }
+    }
+</aside>

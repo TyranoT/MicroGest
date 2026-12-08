@@ -1,0 +1,29 @@
+@if (project(); as project) {
+    <section class="flex h-full gap-3 p-4" cdkDropListGroup>
+        @for (column of columns(); track column.status) {
+            <div class="flex min-w-56 flex-1 flex-col rounded-xl bg-black/20" [attr.data-status]="column.status">
+                <header class="flex items-center justify-between px-3 py-2 text-sm">
+                    <span class="text-lg" [hlmTooltip]="statusMeta[column.status].label"
+                        [attr.aria-label]="statusMeta[column.status].label">{{ statusMeta[column.status].symbol }}</span>
+                    <span data-count class="rounded-full bg-white/15 px-2 font-mono text-xs">{{ column.issues.length }}</span>
+                </header>
+
+                <div cdkDropList [cdkDropListData]="column.status" [cdkDropListDisabled]="dragDisabled()"
+                    (cdkDropListDropped)="onDrop($event, column.status)"
+                    class="drop-zone flex flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
+                    @for (issue of column.issues; track issue.id) {
+                        <app-issue-card cdkDrag [cdkDragData]="issue.id" [issue]="issue" [projectKey]="project.key"
+                            (open)="openIssue($event)">
+                            <div *cdkDragPlaceholder class="h-14 rounded-lg border-2 border-dashed border-violet-300/60"></div>
+                        </app-issue-card>
+                    }
+
+                    @if (column.status === 'todo' && !dragDisabled()) {
+                        <button hlmBtn variant="ghost" type="button" (click)="newIssue('todo')" class="opacity-50 hover:opacity-100"
+                            aria-label="Nova issue" hlmTooltip="Nova issue"><ng-icon name="lucidePlus" /></button>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+}

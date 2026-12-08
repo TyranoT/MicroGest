@@ -1,0 +1,32 @@
+<form [formGroup]="form" (ngSubmit)="submit()" (keydown.escape)="cancelled.emit()"
+    class="surface flex flex-col gap-3 rounded-xl bg-card p-4 text-card-foreground shadow-xl">
+    <label class="flex items-center gap-2">
+        <input hlmInput formControlName="name" aria-label="Nome" hlmTooltip="Nome" placeholder="MicroGest" maxlength="40">
+        @if (error()?.field === 'name') {
+            <span class="text-destructive" [hlmTooltip]="error()!.text" [attr.aria-label]="error()!.text">⚠</span>
+        }
+    </label>
+
+    <label class="flex items-center gap-2">
+        <input hlmInput formControlName="key" aria-label="Chave" hlmTooltip="Chave: 2 a 5 letras" placeholder="MG" maxlength="5"
+            class="w-24 uppercase font-mono font-bold">
+        @if (error()?.field === 'key') {
+            <span class="text-destructive" [hlmTooltip]="error()!.text" [attr.aria-label]="error()!.text">⚠</span>
+        }
+    </label>
+
+    <div class="flex gap-2" role="radiogroup" aria-label="Cor">
+        @for (color of colors; track color) {
+            <button type="button" (click)="form.controls.color.setValue(color)"
+                class="size-6 rounded-md ring-offset-2 ring-offset-card"
+                [class.ring-2]="form.controls.color.value === color" [class.ring-violet-700]="form.controls.color.value === color"
+                [style.background]="color" role="radio" [attr.aria-checked]="form.controls.color.value === color"
+                [attr.aria-label]="'Cor ' + color" [hlmTooltip]="color"></button>
+        }
+    </div>
+
+    <div class="flex justify-end gap-2">
+        <button hlmBtn variant="ghost" size="icon" type="button" (click)="cancelled.emit()" aria-label="Cancelar" hlmTooltip="Cancelar"><ng-icon name="lucideX" /></button>
+        <button hlmBtn size="icon" type="submit" aria-label="Salvar projeto" hlmTooltip="Salvar projeto"><ng-icon name="lucideCheck" /></button>
+    </div>
+</form>

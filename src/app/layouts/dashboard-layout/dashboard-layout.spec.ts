@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideFakeStorage } from '../../core/testing/fake-storage-repository';
 import { DashboardLayout } from './dashboard-layout';
 
 describe('DashboardLayout', () => {
@@ -8,6 +10,7 @@ describe('DashboardLayout', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DashboardLayout],
+      providers: [provideRouter([]), provideFakeStorage().provider],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardLayout);

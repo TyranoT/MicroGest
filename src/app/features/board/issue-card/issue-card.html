@@ -1,0 +1,23 @@
+<div hlmCard size="sm" class="surface cursor-pointer gap-0 rounded-lg p-2.5 hover:shadow-md">
+    <p data-title class="mb-2 line-clamp-3 leading-snug">{{ issue().title }}</p>
+
+    @if (labels().length) {
+        <div class="mb-2 flex flex-wrap gap-1">
+            @for (label of labels(); track label) {
+                <span hlmBadge [class]="label | labelColor" [hlmTooltip]="label">#{{ label }}</span>
+            }
+            @if (hiddenLabels() > 0) {
+                <span class="text-xs opacity-60" [hlmTooltip]="issue().labels.join(', ')" [attr.aria-label]="issue().labels.join(', ')">+{{ hiddenLabels() }}</span>
+            }
+        </div>
+    }
+
+    <div class="flex items-center justify-between text-xs">
+        <span class="flex items-center gap-1 opacity-80">
+            <span [class]="type().colorClass" [hlmTooltip]="type().label" [attr.aria-label]="type().label">{{ type().symbol }}</span>
+            <span class="font-mono">{{ key() }}</span>
+        </span>
+        <span class="font-bold" [class]="priority().colorClass" [hlmTooltip]="priority().label"
+            [attr.aria-label]="priority().label">{{ priority().symbol }}</span>
+    </div>
+</div>
