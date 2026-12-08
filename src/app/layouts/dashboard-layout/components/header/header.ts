@@ -3,7 +3,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideFolderKanban, lucidePlus, lucideSearch } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectService } from '../../../../core/projects/project.service';
@@ -12,7 +12,7 @@ import { IssueDialog } from '../../../../features/issue-dialog/issue-dialog.serv
 
 @Component({
   viewProviders: [provideIcons({ lucideChevronDown, lucideFolderKanban, lucidePlus, lucideSearch })],
-  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, RouterLink, CdkMenuTrigger, CdkMenu, CdkMenuItem],
+  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, RouterLink, HlmDropdownMenuImports],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',

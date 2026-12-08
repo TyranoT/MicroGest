@@ -4,6 +4,7 @@ import { lucideCheck, lucideTrash2, lucideX } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
+import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
@@ -26,9 +27,8 @@ function options<T extends string>(meta: Record<T, SymbolMeta>): { value: T; met
 @Component({
   viewProviders: [provideIcons({ lucideCheck, lucideTrash2, lucideX })],
   selector: 'app-issue-form',
-  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, HlmTextarea, ReactiveFormsModule, LabelInput],
+  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, HlmTextarea, HlmToggleGroupImports, ReactiveFormsModule, LabelInput],
   templateUrl: './issue-form.html',
-  styleUrl: './issue-form.css',
 })
 export class IssueForm {
   private readonly data = inject(ISSUE_FORM_DATA);

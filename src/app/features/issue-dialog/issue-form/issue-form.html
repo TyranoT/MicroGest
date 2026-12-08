@@ -16,28 +16,22 @@
     </div>
 
     <div class="flex flex-wrap gap-4">
-        <div class="choice-group" role="group" aria-label="Tipo">
+        <div hlmToggleGroup formControlName="type" nullable="false" variant="outline" size="sm" aria-label="Tipo">
             @for (option of typeOptions; track option.value) {
-                <button type="button" (click)="form.controls.type.setValue(option.value)"
-                    [attr.aria-pressed]="form.controls.type.value === option.value"
-                    [attr.aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
+                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
             }
         </div>
-        <div class="choice-group" role="group" aria-label="Prioridade">
+        <div hlmToggleGroup formControlName="priority" nullable="false" variant="outline" size="sm" aria-label="Prioridade">
             @for (option of priorityOptions; track option.value) {
-                <button type="button" (click)="form.controls.priority.setValue(option.value)"
-                    [attr.aria-pressed]="form.controls.priority.value === option.value"
-                    [attr.aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
+                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
             }
         </div>
-        <div class="choice-group" role="group" aria-label="Status">
+        <div hlmToggleGroup formControlName="status" nullable="false" variant="outline" size="sm" aria-label="Status">
             @for (option of statusOptions; track option.value) {
-                <button type="button" (click)="form.controls.status.setValue(option.value)"
-                    [attr.aria-pressed]="form.controls.status.value === option.value"
-                    [attr.aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
+                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
             }
         </div>
     </div>

@@ -131,4 +131,20 @@ describe('IssueForm', () => {
     expect(issues.get(r.issue.id)).toBeDefined();
     expect(close).not.toHaveBeenCalled();
   });
+
+  it('clicar no tipo já selecionado não deixa o campo vazio', async () => {
+    setup();
+    await render({ mode: 'create', projectKey: 'MG' });
+    await click('Tarefa');
+    await click('Tarefa');
+    await typeTitle('x');
+    await click('Salvar');
+    expect(issues.forProject(pid)()[0].type).toBe('task');
+  });
+
+  it('tipo, prioridade e status usam o Toggle Group do Spartan', async () => {
+    setup();
+    await render({ mode: 'create', projectKey: 'MG' });
+    expect(el.querySelectorAll('[data-slot="toggle-group"]').length).toBe(3);
+  });
 });

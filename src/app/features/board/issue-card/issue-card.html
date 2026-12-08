@@ -4,7 +4,7 @@
     @if (labels().length) {
         <div class="mb-2 flex flex-wrap gap-1">
             @for (label of labels(); track label) {
-                <span class="rounded px-1.5 text-xs" [class]="label | labelColor" [hlmTooltip]="label">#{{ label }}</span>
+                <span hlmBadge [class]="label | labelColor" [hlmTooltip]="label">#{{ label }}</span>
             }
             @if (hiddenLabels() > 0) {
                 <span class="text-xs opacity-60" [hlmTooltip]="issue().labels.join(', ')" [attr.aria-label]="issue().labels.join(', ')">+{{ hiddenLabels() }}</span>

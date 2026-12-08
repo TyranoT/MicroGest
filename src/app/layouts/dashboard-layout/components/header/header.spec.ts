@@ -77,4 +77,14 @@ describe('Header', () => {
     const { el } = await render();
     expect(el.querySelector('input[type="search"]')?.getAttribute('data-slot')).toBe('input');
   });
+
+  it('o seletor abre o Dropdown Menu do Spartan com os projetos', async () => {
+    currentKey.set('MG');
+    const { fixture } = await render();
+    (document.querySelector('[aria-label="Trocar projeto"]') as HTMLElement).click();
+    await fixture.whenStable();
+    const menu = document.querySelector('[role="menu"]');
+    expect(menu?.getAttribute('data-slot')).toBe('dropdown-menu');
+    expect(menu?.textContent).toContain('MicroGest');
+  });
 });

@@ -1,3 +1,4 @@
+import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideX } from '@ng-icons/lucide';
@@ -9,7 +10,7 @@ import { LabelColorPipe } from '../../../shared/label-color';
 @Component({
   viewProviders: [provideIcons({ lucideX })],
   selector: 'app-label-input',
-  imports: [HlmTooltip, NgIcon, LabelColorPipe],
+  imports: [HlmBadge, HlmTooltip, NgIcon, LabelColorPipe],
   templateUrl: './label-input.html',
 })
 export class LabelInput {

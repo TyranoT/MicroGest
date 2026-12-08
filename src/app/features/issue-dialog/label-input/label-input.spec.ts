@@ -60,4 +60,8 @@ describe('LabelInput', () => {
     expect(fixture.componentInstance.labels()).toEqual(['angular', 'bug']);
     expect(input.value).toBe('');
   });
+
+  it('as etiquetas são badges do Spartan', () => {
+    expect(fixture.nativeElement.querySelector('[data-slot="badge"]')?.textContent).toContain('#angular');
+  });
 });

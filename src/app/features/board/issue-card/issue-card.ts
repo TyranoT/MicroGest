@@ -1,3 +1,4 @@
+import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { Component, computed, input, output } from '@angular/core';
 import { Issue } from '../../../core/models';
@@ -8,7 +9,7 @@ const MAX_LABELS = 3;
 
 @Component({
   selector: 'app-issue-card',
-  imports: [HlmTooltip, LabelColorPipe],
+  imports: [HlmBadge, HlmTooltip, LabelColorPipe],
   templateUrl: './issue-card.html',
   host: {
     class: 'block',

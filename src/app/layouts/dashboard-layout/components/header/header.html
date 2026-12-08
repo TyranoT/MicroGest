@@ -1,5 +1,5 @@
 <nav class="px-4 py-2 w-full flex items-center gap-4 border-b border-white/10">
-    <button hlmBtn variant="ghost" type="button" [cdkMenuTriggerFor]="projectMenu" class="font-semibold"
+    <button hlmBtn variant="ghost" type="button" [hlmDropdownMenuTrigger]="projectMenu" class="font-semibold"
         aria-label="Trocar projeto" hlmTooltip="Trocar projeto">
         @if (current(); as project) {
             <span class="size-3 rounded-sm" [style.background]="project.color"></span>
@@ -11,18 +11,17 @@
     </button>
 
     <ng-template #projectMenu>
-        <div cdkMenu class="min-w-40 rounded-lg bg-violet-50 text-violet-950 shadow-xl py-1">
+        <hlm-dropdown-menu class="min-w-48">
             @for (project of projects(); track project.id) {
-                <a cdkMenuItem [routerLink]="['/p', project.key, 'board']" [hlmTooltip]="project.name"
-                    class="flex items-center gap-2 px-3 py-1.5 hover:bg-violet-200">
+                <a hlmDropdownMenuItem [routerLink]="['/p', project.key, 'board']" [hlmTooltip]="project.name">
                     <span class="size-3 rounded-sm" [style.background]="project.color"></span>
                     <span class="font-semibold">{{ project.key }}</span>
-                    <span class="truncate opacity-60 text-sm">{{ project.name }}</span>
+                    <span class="truncate text-sm text-muted-foreground">{{ project.name }}</span>
                 </a>
             }
-            <a cdkMenuItem routerLink="/projects" class="block px-3 py-1.5 hover:bg-violet-200 border-t border-violet-200"
-                aria-label="Projetos" hlmTooltip="Projetos"><ng-icon name="lucidePlus" /></a>
-        </div>
+            <hlm-dropdown-menu-separator />
+            <a hlmDropdownMenuItem routerLink="/projects" aria-label="Projetos" hlmTooltip="Projetos"><ng-icon name="lucidePlus" /></a>
+        </hlm-dropdown-menu>
     </ng-template>
 
     @if (current()) {
