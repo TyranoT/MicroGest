@@ -23,7 +23,7 @@ O MicroGest é um **mini Jira pessoal**, feito **para estudar frontend Angular**
 ## Antiobjetivos
 
 - Virar um clone completo do Jira. Se um recurso não ensina nada novo, ele fica de fora.
-- Esconder o Angular atrás de bibliotecas. Não usar NgRx nem bibliotecas de UI prontas (Material, PrimeNG etc.). O CDK é permitido, por ser primitivo e oficial.
+- Esconder o Angular atrás de bibliotecas. Não usar NgRx nem bibliotecas de UI prontas (Material, PrimeNG etc.). O CDK é permitido, por ser primitivo e oficial. Exceção posterior: o Spartan UI foi adotado depois, por decisão do autor (ver [design do Spartan](2026-12-08-microgest-spartan-design.md)).
 - Telas cheias de texto.
 
 ## Restrições
