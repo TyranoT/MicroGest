@@ -45,3 +45,6 @@ Thumbs.db
 
 # brainstorm mockups
 .superpowers/
+
+# cache do nx (CLI do Spartan)
+.nx/

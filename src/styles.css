@@ -1,17 +1,32 @@
-@import 'tailwindcss';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import './theme.css';
 
 @theme {
-    --font-roboto: var(--font-roboto);
-    --font-roboto-mono: var(--font-roboto-mono);
-    --font-poppins: var(--font-poppins);
+  --font-roboto: var(--font-roboto);
+  --font-roboto-mono: var(--font-roboto-mono);
+  --font-poppins: var(--font-poppins);
 }
 
 :root {
-    --font-roboto: 'Roboto', sans-serif;
-    --font-roboto-mono: 'Roboto Mono', monospace;
-    --font-poppins: 'Poppins', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
+  --font-roboto-mono: 'Roboto Mono', monospace;
+  --font-poppins: 'Poppins', sans-serif;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
