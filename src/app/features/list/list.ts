@@ -1,3 +1,4 @@
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -31,9 +32,8 @@ const COMPARE: Record<SortKey, (a: Issue, b: Issue) => number> = {
 @Component({
   viewProviders: [provideIcons({ lucidePlus })],
   selector: 'app-list',
-  imports: [HlmBadge, HlmTooltip, NgIcon, HlmButton, DatePipe, LabelColorPipe],
+  imports: [HlmTableImports, HlmBadge, HlmTooltip, NgIcon, HlmButton, DatePipe, LabelColorPipe],
   templateUrl: './list.html',
-  styleUrl: './list.css',
 })
 export class List {
   private readonly projects = inject(ProjectService);

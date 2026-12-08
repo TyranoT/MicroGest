@@ -105,4 +105,11 @@ describe('List', () => {
     (el.querySelector('[aria-label="Nova issue"]') as HTMLElement).click();
     expect(dialog.openCreate).toHaveBeenCalledWith('MG');
   });
+
+  it('a lista usa a Table do Spartan', async () => {
+    add('a');
+    await fixture.whenStable();
+    expect(el.querySelector('[data-slot="table"]')).not.toBeNull();
+    expect(el.querySelectorAll('[data-slot="table-row"]').length).toBe(2);
+  });
 });

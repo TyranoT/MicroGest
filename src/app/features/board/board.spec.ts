@@ -108,4 +108,12 @@ describe('Board', () => {
     (column('todo').querySelector('[aria-label="Nova issue"]') as HTMLElement).click();
     expect(dialog.openCreate).toHaveBeenCalledWith('MG', 'todo');
   });
+
+  it('o card de issue usa o Card do Spartan e continua arrastável', async () => {
+    add('a');
+    await fixture.whenStable();
+    const card = column('todo').querySelector('[data-issue]') as HTMLElement;
+    expect(card.querySelector('[data-slot="card"]')).not.toBeNull();
+    expect(card.classList).toContain('cdk-drag');
+  });
 });

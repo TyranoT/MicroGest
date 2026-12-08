@@ -119,4 +119,9 @@ describe('Projects', () => {
     expect(byLabel('Nome')?.getAttribute('data-slot')).toBe('input');
     expect(byLabel('Salvar projeto')?.getAttribute('data-slot')).toBe('button');
   });
+
+  it('cada projeto é um Card do Spartan', async () => {
+    await render([{ key: 'MG', name: 'MicroGest' }]);
+    expect(el.querySelector('[data-project]')?.getAttribute('data-slot')).toBe('card');
+  });
 });

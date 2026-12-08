@@ -1,3 +1,4 @@
+import { HlmCard } from '@spartan-ng/helm/card';
 import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil, lucidePlus, lucideTrash2 } from '@ng-icons/lucide';
@@ -16,7 +17,7 @@ type FormState = null | 'new' | Project;
 @Component({
   viewProviders: [provideIcons({ lucidePencil, lucidePlus, lucideTrash2 })],
   selector: 'app-projects',
-  imports: [HlmTooltip, NgIcon, HlmButton, RouterLink, ProjectForm],
+  imports: [HlmCard, HlmTooltip, NgIcon, HlmButton, RouterLink, ProjectForm],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })
