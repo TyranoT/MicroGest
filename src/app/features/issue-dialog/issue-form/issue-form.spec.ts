@@ -147,4 +147,21 @@ describe('IssueForm', () => {
     await render({ mode: 'create', projectKey: 'MG' });
     expect(el.querySelectorAll('[data-slot="toggle-group"]').length).toBe(3);
   });
+
+  it('mostra título do modal, rótulos dos grupos e o nome do item marcado', async () => {
+    setup();
+    await render({ mode: 'create', projectKey: 'MG' });
+    const text = el.textContent ?? '';
+    for (const t of ['Nova issue', 'Tipo', 'Prioridade', 'Status', 'Tarefa', 'Média', 'A fazer']) expect(text).toContain(t);
+    await click('Bug');
+    expect(el.querySelector('[data-selected="type"]')?.textContent?.trim()).toBe('Bug');
+  });
+
+  it('os campos de texto têm placeholders com palavras', async () => {
+    setup();
+    await render({ mode: 'create', projectKey: 'MG' });
+    expect(byLabel('Título').getAttribute('placeholder')).toBe('Título');
+    expect(byLabel('Descrição').getAttribute('placeholder')).toBe('¶ Descrição');
+    expect(byLabel('Etiquetas').getAttribute('placeholder')).toBe('# Etiquetas (Enter)');
+  });
 });

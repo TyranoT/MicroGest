@@ -46,6 +46,12 @@ export class IssueForm {
   protected readonly priorityOptions = options<IssuePriority>(PRIORITY_META);
   protected readonly statusOptions = STATUSES.map((value) => ({ value, meta: STATUS_META[value] }));
 
+  protected readonly groups = [
+    { control: 'type', label: 'Tipo', options: this.typeOptions },
+    { control: 'priority', label: 'Prioridade', options: this.priorityOptions },
+    { control: 'status', label: 'Status', options: this.statusOptions },
+  ] as const;
+
   protected readonly labels = signal<string[]>(this.existing?.labels ?? []);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
@@ -55,6 +61,11 @@ export class IssueForm {
     priority: (this.existing?.priority ?? 'medium') as IssuePriority,
     status: (this.existing?.status ?? this.data.status ?? 'todo') as IssueStatus,
   });
+
+  protected selectedLabel(control: 'type' | 'priority' | 'status'): string {
+    const value = this.form.controls[control].value;
+    return this.groups.find((g) => g.control === control)!.options.find((o) => o.value === value)?.meta.label ?? '';
+  }
 
   protected typeMeta(): SymbolMeta {
     return TYPE_META[this.form.controls.type.value];

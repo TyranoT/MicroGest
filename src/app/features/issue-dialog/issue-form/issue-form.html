@@ -2,44 +2,44 @@
     class="surface flex flex-col gap-4 rounded-2xl bg-card p-5 text-card-foreground shadow-2xl">
     <header class="flex items-center gap-2">
         <span class="text-lg" [class]="typeMeta().colorClass" [hlmTooltip]="typeMeta().label" [attr.aria-label]="typeMeta().label">{{ typeMeta().symbol }}</span>
-        <span class="font-mono font-semibold">{{ key ?? '＋' }}</span>
+        @if (key) {
+            <span class="font-mono font-semibold">{{ key }}</span>
+        } @else {
+            <span class="font-semibold">Nova issue</span>
+        }
         <span class="flex-1"></span>
         <button hlmBtn variant="ghost" size="icon" type="button" (click)="close()" aria-label="Fechar" hlmTooltip="Fechar (Esc)"><ng-icon name="lucideX" /></button>
     </header>
 
     <div class="flex items-center gap-2">
         <input hlmInput data-autofocus formControlName="title" class="text-lg font-semibold md:text-lg"
-            aria-label="Título" placeholder="…" maxlength="200">
+            aria-label="Título" placeholder="Título" maxlength="200">
         @if (form.controls.title.dirty && form.controls.title.invalid) {
             <span class="text-destructive" hlmTooltip="Título obrigatório" aria-label="Título obrigatório">⚠</span>
         }
     </div>
 
-    <div class="flex flex-wrap gap-4">
-        <div hlmToggleGroup formControlName="type" nullable="false" variant="outline" size="sm" aria-label="Tipo">
-            @for (option of typeOptions; track option.value) {
-                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
-            }
-        </div>
-        <div hlmToggleGroup formControlName="priority" nullable="false" variant="outline" size="sm" aria-label="Prioridade">
-            @for (option of priorityOptions; track option.value) {
-                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
-            }
-        </div>
-        <div hlmToggleGroup formControlName="status" nullable="false" variant="outline" size="sm" aria-label="Status">
-            @for (option of statusOptions; track option.value) {
-                <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
-                    class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
-            }
-        </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-3">
+        @for (group of groups; track group.control) {
+            <div class="flex flex-col gap-1">
+                <span class="text-xs text-muted-foreground" aria-hidden="true">{{ group.label }}</span>
+                <div class="flex items-center gap-2">
+                    <div hlmToggleGroup [formControlName]="group.control" nullable="false" variant="outline" size="sm" [attr.aria-label]="group.label">
+                        @for (option of group.options; track option.value) {
+                            <button hlmToggleGroupItem [value]="option.value" [aria-label]="option.meta.label" [hlmTooltip]="option.meta.label"
+                                class="min-w-8 font-bold data-[state=off]:opacity-50" [class]="option.meta.colorClass">{{ option.meta.symbol }}</button>
+                        }
+                    </div>
+                    <span class="text-xs font-medium" [attr.data-selected]="group.control">{{ selectedLabel(group.control) }}</span>
+                </div>
+            </div>
+        }
     </div>
 
     <app-label-input [(labels)]="labels" />
 
     <textarea hlmTextarea formControlName="description" rows="6" class="resize-y"
-        aria-label="Descrição" placeholder="¶"></textarea>
+        aria-label="Descrição" placeholder="¶ Descrição"></textarea>
 
     <footer class="flex items-center">
         @if (isEdit) {
