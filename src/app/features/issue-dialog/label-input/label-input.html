@@ -6,6 +6,6 @@
                 [attr.aria-label]="'Remover ' + label" title="Remover">✕</button>
         </span>
     }
-    <input (keydown)="onKeydown($event)" class="min-w-20 flex-1 bg-transparent text-sm outline-none"
+    <input #field (keydown)="onKeydown($event)" (blur)="commit(field)" class="min-w-20 flex-1 bg-transparent text-sm outline-none"
         aria-label="Etiquetas" title="Etiquetas: Enter para adicionar" placeholder="#">
 </div>

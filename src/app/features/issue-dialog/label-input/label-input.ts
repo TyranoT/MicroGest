@@ -16,13 +16,17 @@ export class LabelInput {
 
     if (event.key === 'Enter' || event.key === ',') {
       event.preventDefault();
-      if (input.value.trim()) {
-        this.labels.update((current) => normalizeLabels([...current, input.value]));
-        input.value = '';
-      }
+      this.commit(input);
     } else if (event.key === 'Backspace' && !input.value) {
       this.labels.update((current) => current.slice(0, -1));
     }
+  }
+
+  /** Texto digitado e não confirmado vira etiqueta ao sair do campo (ex.: clicar em ✓). */
+  protected commit(input: HTMLInputElement): void {
+    if (!input.value.trim()) return;
+    this.labels.update((current) => normalizeLabels([...current, input.value]));
+    input.value = '';
   }
 
   protected remove(label: string): void {

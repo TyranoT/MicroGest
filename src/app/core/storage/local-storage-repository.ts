@@ -9,23 +9,42 @@ const STORAGE_KEY = 'microgest:v1';
 export class LocalStorageRepository extends StorageRepository {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** Nunca lança: storage bloqueado, JSON quebrado ou versão diferente viram EMPTY_STATE. */
   load(): AppState {
     if (!this.isBrowser) return EMPTY_STATE;
 
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_STATE;
-
+    let raw: string | null = null;
     try {
+      raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return EMPTY_STATE;
+
       const parsed = JSON.parse(raw) as Partial<AppState>;
-      return isValidState(parsed) ? parsed : EMPTY_STATE;
-    } catch {
-      return EMPTY_STATE;
+      if (isValidState(parsed)) return parsed;
+    } catch (error) {
+      console.warn('MicroGest: não foi possível ler o armazenamento', error);
+    }
+
+    if (raw) this.backup(raw);
+    return EMPTY_STATE;
+  }
+
+  /** Nunca lança: cota estourada ou storage bloqueado só geram aviso no console. */
+  save(state: AppState): void {
+    if (!this.isBrowser) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      console.warn('MicroGest: não foi possível salvar', error);
     }
   }
 
-  save(state: AppState): void {
-    if (!this.isBrowser) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  /** Guarda o conteúdo ilegível antes que o primeiro save o sobrescreva. */
+  private backup(raw: string): void {
+    try {
+      localStorage.setItem(`${STORAGE_KEY}:backup-${new Date().toISOString()}`, raw);
+    } catch {
+      // Sem espaço nem para o backup: não há mais o que fazer.
+    }
   }
 }
 

@@ -52,4 +52,12 @@ describe('LabelInput', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.labels()).toEqual([]);
   });
+
+  it('texto não confirmado vira etiqueta ao sair do campo', async () => {
+    input.value = 'bug';
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.labels()).toEqual(['angular', 'bug']);
+    expect(input.value).toBe('');
+  });
 });

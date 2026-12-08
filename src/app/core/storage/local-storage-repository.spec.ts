@@ -1,7 +1,9 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AppState, EMPTY_STATE } from '../models';
+import { AppStore } from '../store/app-store';
 import { LocalStorageRepository } from './local-storage-repository';
+import { StorageRepository } from './storage-repository';
 
 const sample: AppState = {
   version: 1,
@@ -30,6 +32,8 @@ const sample: AppState = {
 describe('LocalStorageRepository', () => {
   let repo: LocalStorageRepository;
 
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({});
@@ -51,6 +55,7 @@ describe('LocalStorageRepository', () => {
   });
 
   it('retorna EMPTY_STATE com JSON corrompido', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     localStorage.setItem('microgest:v1', '{oops');
     expect(repo.load()).toEqual(EMPTY_STATE);
   });
@@ -74,5 +79,34 @@ describe('LocalStorageRepository', () => {
     expect(serverRepo.load()).toEqual(EMPTY_STATE);
     serverRepo.save({ ...sample, lastProjectKey: null });
     expect(JSON.parse(localStorage.getItem('microgest:v1')!).lastProjectKey).toBe('MG');
+  });
+
+  it('guarda uma cópia de dados ilegíveis antes do app sobrescrever', () => {
+    const raw = JSON.stringify({ ...sample, version: 2 });
+    localStorage.setItem('microgest:v1', raw);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: StorageRepository, useClass: LocalStorageRepository }] });
+
+    TestBed.inject(AppStore);
+    TestBed.tick();
+
+    const backupKey = Object.keys(localStorage).find((k) => k.startsWith('microgest:v1:backup-'));
+    expect(backupKey).toBeDefined();
+    expect(localStorage.getItem(backupKey!)).toBe(raw);
+  });
+
+  it('com localStorage bloqueado, load devolve EMPTY_STATE sem lançar erro', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    expect(repo.load()).toEqual(EMPTY_STATE);
+  });
+
+  it('save que estoura a cota não lança erro', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(() => repo.save(sample)).not.toThrow();
   });
 });
