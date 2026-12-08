@@ -1,1 +1,43 @@
-<p>header works!</p>
+<nav class="text-white px-4 py-2 w-full flex items-center gap-4 border-b border-white/10">
+    <button type="button" [cdkMenuTriggerFor]="projectMenu"
+        class="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-white/10 font-semibold"
+        aria-label="Trocar projeto" title="Trocar projeto">
+        @if (current(); as project) {
+            <span class="size-3 rounded-sm" [style.background]="project.color"></span>
+            <span>{{ project.key }}</span>
+        } @else {
+            <span aria-hidden="true">☰</span>
+        }
+        <span class="opacity-60" aria-hidden="true">▾</span>
+    </button>
+
+    <ng-template #projectMenu>
+        <div cdkMenu class="min-w-40 rounded-lg bg-violet-50 text-violet-950 shadow-xl py-1">
+            @for (project of projects(); track project.id) {
+                <a cdkMenuItem [routerLink]="['/p', project.key, 'board']" [title]="project.name"
+                    class="flex items-center gap-2 px-3 py-1.5 hover:bg-violet-200">
+                    <span class="size-3 rounded-sm" [style.background]="project.color"></span>
+                    <span class="font-semibold">{{ project.key }}</span>
+                    <span class="truncate opacity-60 text-sm">{{ project.name }}</span>
+                </a>
+            }
+            <a cdkMenuItem routerLink="/projects" class="block px-3 py-1.5 hover:bg-violet-200 border-t border-violet-200"
+                aria-label="Projetos" title="Projetos">＋</a>
+        </div>
+    </ng-template>
+
+    @if (current()) {
+        <label class="flex items-center gap-2 rounded-md bg-white/10 px-2 py-1 w-64 focus-within:bg-white/20">
+            <span aria-hidden="true" class="opacity-70">⌕</span>
+            <input type="search" [value]="ui.query()" (input)="onSearch($event)"
+                class="bg-transparent outline-none w-full placeholder:text-white/50"
+                aria-label="Buscar issues" title="Buscar por título ou chave" placeholder="MG-4…">
+        </label>
+    }
+
+    <span class="flex-1"></span>
+
+    <button type="button" (click)="newIssue()" [disabled]="!current()"
+        class="rounded-md bg-violet-300 text-violet-950 font-bold size-8 text-lg disabled:opacity-40 hover:bg-violet-200"
+        aria-label="Nova issue" title="Nova issue">＋</button>
+</nav>

@@ -1,21 +1,57 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ProjectService } from '../../../../core/projects/project.service';
+import { provideFakeStorage } from '../../../../core/testing/fake-storage-repository';
+import { UiState } from '../../../../core/ui/ui-state';
 import { Header } from './header';
 
 describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
+  const currentKey = signal<string | null>(null);
+  const query = signal('');
 
-  beforeEach(async () => {
+  async function render() {
     await TestBed.configureTestingModule({
       imports: [Header],
+      providers: [
+        provideRouter([]),
+        provideFakeStorage().provider,
+        { provide: UiState, useValue: { currentKey, query } },
+      ],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Header);
-    component = fixture.componentInstance;
+    TestBed.inject(ProjectService).create({ name: 'MicroGest', key: 'MG', color: '#f472b6' });
+    const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  beforeEach(() => {
+    currentKey.set(null);
+    query.set('');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('não tem mais os links Dashboard/Servers/Monitoring', async () => {
+    const { el } = await render();
+    expect(el.textContent).not.toContain('Servers');
+    expect(el.textContent).not.toContain('Monitoring');
+  });
+
+  it('sem projeto atual, não mostra busca e o ＋ fica desabilitado', async () => {
+    const { el } = await render();
+    expect(el.querySelector('input[type="search"]')).toBeNull();
+    expect((el.querySelector('[aria-label="Nova issue"]') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('com projeto atual, mostra a chave no seletor e a busca escreve em UiState.query', async () => {
+    currentKey.set('MG');
+    const { fixture, el } = await render();
+
+    expect(el.querySelector('[aria-label="Trocar projeto"]')?.textContent).toContain('MG');
+
+    const input = el.querySelector('input[type="search"]') as HTMLInputElement;
+    input.value = 'rota';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(query()).toBe('rota');
   });
 });

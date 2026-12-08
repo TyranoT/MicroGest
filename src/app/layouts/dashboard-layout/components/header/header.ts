@@ -1,9 +1,30 @@
-import { Component } from '@angular/core';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ProjectService } from '../../../../core/projects/project.service';
+import { UiState } from '../../../../core/ui/ui-state';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, CdkMenuTrigger, CdkMenu, CdkMenuItem],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  protected readonly ui = inject(UiState);
+  private readonly projectService = inject(ProjectService);
+
+  protected readonly projects = this.projectService.projects;
+  protected readonly current = computed(() => {
+    const key = this.ui.currentKey();
+    return key ? this.projectService.byKey(key) : undefined;
+  });
+
+  protected onSearch(event: Event): void {
+    this.ui.query.set((event.target as HTMLInputElement).value);
+  }
+
+  protected newIssue(): void {
+    // Ligado ao modal de issue na Task 8.
+  }
+}

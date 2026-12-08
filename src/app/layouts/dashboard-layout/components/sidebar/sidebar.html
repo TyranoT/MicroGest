@@ -1,1 +1,14 @@
-<p>sidebar works!</p>
+<aside class="flex flex-col items-center text-white gap-3 p-2 h-full w-14 bg-black/20">
+    <a routerLink="/" class="flex p-3 mb-2 border-violet-300 border-2 rounded-lg" aria-label="MicroGest" title="MicroGest"></a>
+
+    @for (item of items(); track item.label) {
+        @if (item.path) {
+            <a [routerLink]="item.path" routerLinkActive="bg-violet-300/30 opacity-100"
+                class="rail-item opacity-75 hover:opacity-100 hover:bg-white/10"
+                [attr.aria-label]="item.label" [title]="item.label">{{ item.symbol }}</a>
+        } @else {
+            <span class="rail-item opacity-30 cursor-not-allowed" aria-disabled="true"
+                [attr.aria-label]="item.label" [title]="item.label">{{ item.symbol }}</span>
+        }
+    }
+</aside>
