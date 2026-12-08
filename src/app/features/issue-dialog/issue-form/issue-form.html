@@ -47,7 +47,7 @@
                 aria-label="Excluir issue" hlmTooltip="Excluir issue"><ng-icon name="lucideTrash2" /></button>
         }
         <span class="flex-1"></span>
-        <button hlmBtn size="icon" type="submit" [disabled]="form.invalid"
+        <button hlmBtn size="icon" type="submit" [attr.aria-disabled]="form.invalid || null" [class.opacity-50]="form.invalid" [class.cursor-not-allowed]="form.invalid"
             aria-label="Salvar" hlmTooltip="Salvar (Ctrl+Enter)"><ng-icon name="lucideCheck" /></button>
     </footer>
 </form>

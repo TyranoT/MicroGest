@@ -71,7 +71,10 @@ describe('IssueForm', () => {
     setup();
     await render({ mode: 'create', projectKey: 'MG' });
     await typeTitle('   ');
-    expect((byLabel('Salvar') as HTMLButtonElement).disabled).toBe(true);
+    expect(byLabel('Salvar').getAttribute('aria-disabled')).toBe('true');
+    expect(byLabel('Salvar').hasAttribute('disabled')).toBe(false); // tooltip precisa de hover/foco
+    await click('Salvar');
+    expect(issues.forProject(pid)().length).toBe(0);
   });
 
   it('no modo create não mostra o 🗑', async () => {

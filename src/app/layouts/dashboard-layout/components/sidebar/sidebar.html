@@ -6,7 +6,7 @@
             <a hlmBtn variant="ghost" size="icon" [routerLink]="item.path" routerLinkActive="bg-accent"
                 [attr.aria-label]="item.label" [hlmTooltip]="item.label"><ng-icon [name]="item.icon" size="20" /></a>
         } @else {
-            <button hlmBtn variant="ghost" size="icon" type="button" disabled aria-disabled="true"
+            <button hlmBtn variant="ghost" size="icon" type="button" aria-disabled="true" class="cursor-not-allowed opacity-50 hover:bg-transparent"
                 [attr.aria-label]="item.label" [hlmTooltip]="item.label"><ng-icon [name]="item.icon" size="20" /></button>
         }
     }

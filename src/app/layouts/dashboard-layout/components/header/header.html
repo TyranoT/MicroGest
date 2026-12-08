@@ -34,6 +34,6 @@
 
     <span class="flex-1"></span>
 
-    <button hlmBtn size="icon" type="button" (click)="newIssue()" [disabled]="!current()"
+    <button hlmBtn size="icon" type="button" (click)="newIssue()" [attr.aria-disabled]="!current() || null" [class.opacity-50]="!current()" [class.cursor-not-allowed]="!current()"
         aria-label="Nova issue" hlmTooltip="Nova issue"><ng-icon name="lucidePlus" size="18" /></button>
 </nav>

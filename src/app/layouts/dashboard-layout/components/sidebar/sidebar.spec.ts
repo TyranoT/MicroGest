@@ -48,4 +48,11 @@ describe('Sidebar', () => {
     expect(link(el, 'Lista').getAttribute('href')).toBe('/p/MG/list');
     expect(link(el, 'Quadro').getAttribute('aria-disabled')).toBeNull();
   });
+
+  it('atalhos desabilitados continuam com hover/foco para o tooltip', async () => {
+    currentKey.set(null);
+    const el = await render();
+    expect(link(el, 'Quadro').hasAttribute('disabled')).toBe(false);
+    expect(link(el, 'Lista').hasAttribute('disabled')).toBe(false);
+  });
 });

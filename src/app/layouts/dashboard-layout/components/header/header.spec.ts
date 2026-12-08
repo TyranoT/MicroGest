@@ -43,7 +43,11 @@ describe('Header', () => {
   it('sem projeto atual, não mostra busca e o ＋ fica desabilitado', async () => {
     const { el } = await render();
     expect(el.querySelector('input[type="search"]')).toBeNull();
-    expect((el.querySelector('[aria-label="Nova issue"]') as HTMLButtonElement).disabled).toBe(true);
+    const plus = el.querySelector('[aria-label="Nova issue"]') as HTMLButtonElement;
+    expect(plus.getAttribute('aria-disabled')).toBe('true');
+    expect(plus.hasAttribute('disabled')).toBe(false); // tooltip precisa de hover/foco
+    plus.click();
+    expect(dialog.openCreate).not.toHaveBeenCalled();
   });
 
   it('com projeto atual, mostra a chave no seletor e a busca escreve em UiState.query', async () => {
