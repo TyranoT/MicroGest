@@ -1,5 +1,5 @@
-import { Dialog } from '@angular/cdk/dialog';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
+import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { IssueService } from '../../core/issues/issue.service';
 import { IssueStatus } from '../../core/models';
 import { AppStore } from '../../core/store/app-store';
@@ -11,10 +11,13 @@ export interface IssueFormData {
   status?: IssueStatus;
 }
 
-/** Abre o modal central de issue (criar ou editar). */
+/** Dados do modal de issue, fornecidos pelo IssueDialog ao abrir. */
+export const ISSUE_FORM_DATA = new InjectionToken<IssueFormData>('ISSUE_FORM_DATA');
+
+/** Abre o modal central de issue (criar ou editar) com o Dialog do Spartan. */
 @Injectable({ providedIn: 'root' })
 export class IssueDialog {
-  private readonly dialog = inject(Dialog);
+  private readonly dialog = inject(HlmDialogService);
   private readonly issues = inject(IssueService);
   private readonly store = inject(AppStore);
 
@@ -32,10 +35,11 @@ export class IssueDialog {
   private async open(data: IssueFormData): Promise<void> {
     const { IssueForm } = await import('./issue-form/issue-form');
     this.dialog.open(IssueForm, {
-      data,
-      width: 'min(560px, calc(100vw - 2rem))',
-      backdropClass: 'issue-dialog-backdrop',
+      providers: [{ provide: ISSUE_FORM_DATA, useValue: data }],
       ariaLabel: data.mode === 'create' ? 'Nova issue' : 'Editar issue',
+      autoFocus: '[data-autofocus]',
+      showCloseButton: false,
+      contentClass: 'w-[min(560px,calc(100vw-2rem))] max-w-none sm:max-w-none gap-0 bg-transparent p-0 ring-0',
     });
   }
 }

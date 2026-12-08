@@ -1,0 +1,6 @@
+<p hlmAlertDialogTitle class="text-base">{{ context.message }}</p>
+<div hlmAlertDialogFooter class="flex-row justify-end">
+    <button hlmAlertDialogCancel size="icon" aria-label="Cancelar" hlmTooltip="Cancelar"><ng-icon name="lucideX" /></button>
+    <button hlmAlertDialogAction size="icon" [variant]="context.destructive ? 'destructive' : 'default'" (click)="confirm()"
+        aria-label="Confirmar" hlmTooltip="Confirmar"><ng-icon name="lucideCheck" /></button>
+</div>

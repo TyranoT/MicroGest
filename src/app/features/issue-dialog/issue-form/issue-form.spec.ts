@@ -1,9 +1,10 @@
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IssueService } from '../../../core/issues/issue.service';
 import { ProjectService } from '../../../core/projects/project.service';
 import { provideFakeStorage } from '../../../core/testing/fake-storage-repository';
-import { IssueFormData } from '../issue-dialog.service';
+import { ConfirmService } from '../../../shared/confirm/confirm.service';
+import { ISSUE_FORM_DATA, IssueFormData } from '../issue-dialog.service';
 import { IssueForm } from './issue-form';
 
 describe('IssueForm', () => {
@@ -12,15 +13,18 @@ describe('IssueForm', () => {
   let issues: IssueService;
   let pid: string;
   const close = vi.fn();
+  const confirmAsk = vi.fn();
   let dialogData: IssueFormData;
 
   function setup() {
     close.mockReset();
+    confirmAsk.mockReset();
     TestBed.configureTestingModule({
       providers: [
         provideFakeStorage().provider,
-        { provide: DialogRef, useValue: { close } },
-        { provide: DIALOG_DATA, useFactory: () => dialogData },
+        { provide: BrnDialogRef, useValue: { close } },
+        { provide: ISSUE_FORM_DATA, useFactory: () => dialogData },
+        { provide: ConfirmService, useValue: { ask: confirmAsk } },
       ],
     });
     const p = TestBed.inject(ProjectService).create({ name: 'MicroGest', key: 'MG', color: '#f472b6' });
@@ -106,11 +110,25 @@ describe('IssueForm', () => {
     const r = issues.create(pid, { title: 'x', description: '', type: 'task', priority: 'medium', status: 'todo', labels: [] });
     if (!r.ok) throw new Error('setup');
     await render({ mode: 'edit', projectKey: 'MG', issueId: r.issue.id });
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    confirmAsk.mockResolvedValue(true);
 
     await click('Excluir issue');
 
+    expect(confirmAsk).toHaveBeenCalledWith('Excluir MG-1?', { destructive: true });
     expect(issues.get(r.issue.id)).toBeUndefined();
     expect(close).toHaveBeenCalled();
+  });
+
+  it('🗑 cancelado não remove', async () => {
+    setup();
+    const r = issues.create(pid, { title: 'x', description: '', type: 'task', priority: 'medium', status: 'todo', labels: [] });
+    if (!r.ok) throw new Error('setup');
+    await render({ mode: 'edit', projectKey: 'MG', issueId: r.issue.id });
+    confirmAsk.mockResolvedValue(false);
+
+    await click('Excluir issue');
+
+    expect(issues.get(r.issue.id)).toBeDefined();
+    expect(close).not.toHaveBeenCalled();
   });
 });

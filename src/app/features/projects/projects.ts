@@ -7,6 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { IssueService } from '../../core/issues/issue.service';
 import { Project } from '../../core/models';
 import { ProjectService } from '../../core/projects/project.service';
+import { ConfirmService } from '../../shared/confirm/confirm.service';
 import { ProjectForm } from './project-form/project-form';
 
 /** `null`: formulário fechado; `'new'`: criando; `Project`: editando. */
@@ -22,6 +23,7 @@ type FormState = null | 'new' | Project;
 export class Projects {
   private readonly router = inject(Router);
   private readonly issues = inject(IssueService);
+  private readonly confirm = inject(ConfirmService);
   protected readonly projectService = inject(ProjectService);
 
   protected readonly projects = this.projectService.projects;
@@ -38,9 +40,9 @@ export class Projects {
     if (wasNew) this.router.navigate(['/p', project.key, 'board']);
   }
 
-  protected remove(project: Project): void {
+  protected async remove(project: Project): Promise<void> {
     const count = this.issues.forProject(project.id)().length;
-    if (confirm(`Excluir ${project.key} e ${count} issue(s)?`)) {
+    if (await this.confirm.ask(`Excluir ${project.key} e ${count} issue(s)?`, { destructive: true })) {
       this.projectService.remove(project.id);
     }
   }

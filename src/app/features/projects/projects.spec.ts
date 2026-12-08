@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { ProjectService } from '../../core/projects/project.service';
 import { provideFakeStorage } from '../../core/testing/fake-storage-repository';
+import { ConfirmService } from '../../shared/confirm/confirm.service';
 import { Projects } from './projects';
 
 describe('Projects', () => {
@@ -9,11 +10,12 @@ describe('Projects', () => {
   let el: HTMLElement;
   let projects: ProjectService;
   let router: Router;
+  const confirmAsk = vi.fn();
 
   async function render(seed: { key: string; name: string }[] = []) {
     TestBed.configureTestingModule({
       imports: [Projects],
-      providers: [provideRouter([]), provideFakeStorage().provider],
+      providers: [provideRouter([]), provideFakeStorage().provider, { provide: ConfirmService, useValue: { ask: confirmAsk } }],
     });
     projects = TestBed.inject(ProjectService);
     for (const p of seed) projects.create({ ...p, color: '#f472b6' });
@@ -96,17 +98,17 @@ describe('Projects', () => {
 
   it('excluir pede confirmação e, se confirmado, some da grade', async () => {
     await render([{ key: 'MG', name: 'MicroGest' }]);
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    confirmAsk.mockReset().mockResolvedValue(true);
 
     await click('Excluir MG');
 
-    expect(confirm).toHaveBeenCalled();
+    expect(confirmAsk).toHaveBeenCalledWith('Excluir MG e 0 issue(s)?', { destructive: true });
     expect(el.querySelectorAll('[data-project]').length).toBe(0);
   });
 
   it('excluir cancelado mantém o projeto', async () => {
     await render([{ key: 'MG', name: 'MicroGest' }]);
-    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    confirmAsk.mockReset().mockResolvedValue(false);
     await click('Excluir MG');
     expect(projects.byKey('MG')).toBeDefined();
   });

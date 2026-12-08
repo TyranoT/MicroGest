@@ -8,8 +8,8 @@
     </header>
 
     <div class="flex items-center gap-2">
-        <input hlmInput formControlName="title" class="text-lg font-semibold md:text-lg" cdkFocusInitial
-            aria-label="Título" hlmTooltip="Título" placeholder="…" maxlength="200">
+        <input hlmInput data-autofocus formControlName="title" class="text-lg font-semibold md:text-lg"
+            aria-label="Título" placeholder="…" maxlength="200">
         @if (form.controls.title.dirty && form.controls.title.invalid) {
             <span class="text-destructive" hlmTooltip="Título obrigatório" aria-label="Título obrigatório">⚠</span>
         }
@@ -45,7 +45,7 @@
     <app-label-input [(labels)]="labels" />
 
     <textarea hlmTextarea formControlName="description" rows="6" class="resize-y"
-        aria-label="Descrição" hlmTooltip="Descrição" placeholder="¶"></textarea>
+        aria-label="Descrição" placeholder="¶"></textarea>
 
     <footer class="flex items-center">
         @if (isEdit) {

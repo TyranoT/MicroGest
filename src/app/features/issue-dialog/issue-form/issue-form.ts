@@ -4,14 +4,15 @@ import { lucideCheck, lucideTrash2, lucideX } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { IssueInput, IssueService } from '../../../core/issues/issue.service';
 import { IssuePriority, IssueStatus, IssueType, STATUSES } from '../../../core/models';
 import { ProjectService } from '../../../core/projects/project.service';
 import { PRIORITY_META, STATUS_META, SymbolMeta, TYPE_META, issueKey } from '../../../shared/issue-meta';
-import { IssueFormData } from '../issue-dialog.service';
+import { ConfirmService } from '../../../shared/confirm/confirm.service';
+import { ISSUE_FORM_DATA } from '../issue-dialog.service';
 import { LabelInput } from '../label-input/label-input';
 
 function notBlank(control: AbstractControl<string>): ValidationErrors | null {
@@ -30,8 +31,9 @@ function options<T extends string>(meta: Record<T, SymbolMeta>): { value: T; met
   styleUrl: './issue-form.css',
 })
 export class IssueForm {
-  private readonly data = inject<IssueFormData>(DIALOG_DATA);
-  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject(ISSUE_FORM_DATA);
+  private readonly dialogRef = inject(BrnDialogRef);
+  private readonly confirm = inject(ConfirmService);
   private readonly issues = inject(IssueService);
   private readonly projects = inject(ProjectService);
 
@@ -69,8 +71,9 @@ export class IssueForm {
     if (result.ok) this.dialogRef.close();
   }
 
-  protected remove(): void {
-    if (this.existing && confirm(`Excluir ${this.key}?`)) {
+  protected async remove(): Promise<void> {
+    if (!this.existing) return;
+    if (await this.confirm.ask(`Excluir ${this.key}?`, { destructive: true })) {
       this.issues.remove(this.existing.id);
       this.dialogRef.close();
     }
