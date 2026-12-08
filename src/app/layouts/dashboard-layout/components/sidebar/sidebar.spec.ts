@@ -19,13 +19,18 @@ describe('Sidebar', () => {
 
   const link = (el: HTMLElement, label: string) => el.querySelector(`[aria-label="${label}"]`) as HTMLElement;
 
-  it('mostra os três atalhos com aria-label e title', async () => {
+  it('mostra os três atalhos com aria-label', async () => {
     currentKey.set(null);
     const el = await render();
     for (const label of ['Projetos', 'Quadro', 'Lista']) {
       expect(link(el, label)).not.toBeNull();
-      expect(link(el, label).getAttribute('title')).toBe(label);
     }
+  });
+
+  it('os atalhos não usam mais title nativo', async () => {
+    currentKey.set('MG');
+    const el = await render();
+    expect(link(el, 'Quadro').hasAttribute('title')).toBe(false);
   });
 
   it('sem projeto atual, quadro e lista ficam desabilitados', async () => {

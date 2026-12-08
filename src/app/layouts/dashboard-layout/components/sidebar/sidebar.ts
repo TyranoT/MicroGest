@@ -1,3 +1,4 @@
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideFolderKanban, lucideKanban, lucideList } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -14,7 +15,7 @@ interface RailItem {
 
 @Component({
   viewProviders: [provideIcons({ lucideFolderKanban, lucideKanban, lucideList })],
-  imports: [NgIcon, HlmButton, RouterLink, RouterLinkActive],
+  imports: [HlmTooltip, NgIcon, HlmButton, RouterLink, RouterLinkActive],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',

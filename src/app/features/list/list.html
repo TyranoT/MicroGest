@@ -5,22 +5,22 @@
                 <table class="w-full text-sm">
                     <thead class="text-left text-xs opacity-70">
                         <tr>
-                            <th class="w-8"><span title="Tipo" aria-label="Tipo">◆</span></th>
+                            <th class="w-8"><span hlmTooltip="Tipo" aria-label="Tipo">◆</span></th>
                             <th class="w-20">
-                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('number')" aria-label="Ordenar por chave" title="Chave">#{{ sortIndicator('number') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('number')" aria-label="Ordenar por chave" hlmTooltip="Chave">#{{ sortIndicator('number') }}</button>
                             </th>
                             <th class="w-1/2">
-                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('title')" aria-label="Ordenar por título" title="Título">Aa{{ sortIndicator('title') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('title')" aria-label="Ordenar por título" hlmTooltip="Título">Aa{{ sortIndicator('title') }}</button>
                             </th>
                             <th class="w-10">
-                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('status')" aria-label="Ordenar por status" title="Status">◐{{ sortIndicator('status') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('status')" aria-label="Ordenar por status" hlmTooltip="Status">◐{{ sortIndicator('status') }}</button>
                             </th>
                             <th class="w-10">
-                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('priority')" aria-label="Ordenar por prioridade" title="Prioridade">⇅{{ sortIndicator('priority') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('priority')" aria-label="Ordenar por prioridade" hlmTooltip="Prioridade">⇅{{ sortIndicator('priority') }}</button>
                             </th>
-                            <th><span title="Etiquetas" aria-label="Etiquetas">#</span></th>
+                            <th><span hlmTooltip="Etiquetas" aria-label="Etiquetas">#</span></th>
                             <th class="w-16">
-                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('updatedAt')" aria-label="Ordenar por atualização" title="Atualizado">⟳{{ sortIndicator('updatedAt') }}</button>
+                                <button hlmBtn variant="ghost" size="xs" type="button" (click)="sortBy('updatedAt')" aria-label="Ordenar por atualização" hlmTooltip="Atualizado">⟳{{ sortIndicator('updatedAt') }}</button>
                             </th>
                         </tr>
                     </thead>
@@ -28,11 +28,11 @@
                         @for (issue of rows(); track issue.id) {
                             <tr (click)="open(issue)" (keydown.enter)="open(issue)" tabindex="0"
                                 class="cursor-pointer border-t border-white/10 hover:bg-white/10 focus:bg-white/10 focus:outline-none">
-                                <td><span [class]="typeMeta[issue.type].colorClass" [title]="typeMeta[issue.type].label">{{ typeMeta[issue.type].symbol }}</span></td>
+                                <td><span [class]="typeMeta[issue.type].colorClass" [hlmTooltip]="typeMeta[issue.type].label" [attr.aria-label]="typeMeta[issue.type].label">{{ typeMeta[issue.type].symbol }}</span></td>
                                 <td data-key class="font-mono opacity-80">{{ issueKey(project.key, issue.number) }}</td>
                                 <td class="max-w-0 truncate">{{ issue.title }}</td>
-                                <td><span [title]="statusMeta[issue.status].label">{{ statusMeta[issue.status].symbol }}</span></td>
-                                <td><span class="font-bold" [class]="priorityMeta[issue.priority].colorClass" [title]="priorityMeta[issue.priority].label">{{ priorityMeta[issue.priority].symbol }}</span></td>
+                                <td><span [hlmTooltip]="statusMeta[issue.status].label" [attr.aria-label]="statusMeta[issue.status].label">{{ statusMeta[issue.status].symbol }}</span></td>
+                                <td><span class="font-bold" [class]="priorityMeta[issue.priority].colorClass" [hlmTooltip]="priorityMeta[issue.priority].label" [attr.aria-label]="priorityMeta[issue.priority].label">{{ priorityMeta[issue.priority].symbol }}</span></td>
                                 <td>
                                     <span class="flex flex-wrap gap-1">
                                         @for (label of issue.labels; track label) {
@@ -40,10 +40,10 @@
                                         }
                                     </span>
                                 </td>
-                                <td class="font-mono text-xs opacity-70" [title]="issue.updatedAt | date: 'dd/MM/yyyy HH:mm'">{{ issue.updatedAt | date: 'dd/MM' }}</td>
+                                <td class="font-mono text-xs opacity-70" [hlmTooltip]="issue.updatedAt | date: 'dd/MM/yyyy HH:mm'">{{ issue.updatedAt | date: 'dd/MM' }}</td>
                             </tr>
                         } @empty {
-                            <tr><td colspan="7" class="py-6 text-center opacity-50" title="Nada encontrado">∅</td></tr>
+                            <tr><td colspan="7" class="py-6 text-center opacity-50" hlmTooltip="Nada encontrado" aria-label="Nada encontrado">∅</td></tr>
                         }
                     </tbody>
                 </table>
@@ -52,7 +52,7 @@
             <div class="flex h-[60vh] items-center justify-center">
                 <button hlmBtn variant="outline" type="button" (click)="create()"
                     class="size-24 rounded-2xl border-2 border-dashed border-violet-300"
-                    aria-label="Nova issue" title="Nova issue"><ng-icon name="lucidePlus" size="44" /></button>
+                    aria-label="Nova issue" hlmTooltip="Nova issue"><ng-icon name="lucidePlus" size="44" /></button>
             </div>
         }
     </section>

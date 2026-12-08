@@ -3,7 +3,7 @@
         <div class="flex h-[60vh] items-center justify-center">
             <button hlmBtn variant="outline" type="button" (click)="form.set('new')"
                 class="size-28 rounded-2xl border-2 border-dashed border-violet-300"
-                aria-label="Criar primeiro projeto" title="Criar primeiro projeto"><ng-icon name="lucidePlus" size="56" /></button>
+                aria-label="Criar primeiro projeto" hlmTooltip="Criar primeiro projeto"><ng-icon name="lucidePlus" size="56" /></button>
         </div>
     } @else {
         <div class="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))]">
@@ -12,16 +12,16 @@
                     <app-project-form [project]="project" (saved)="onSaved($event)" (cancelled)="form.set(null)" />
                 } @else {
                     <div class="group relative rounded-xl bg-black/20 hover:bg-black/30" [attr.data-project]="project.key">
-                        <a [routerLink]="['/p', project.key, 'board']" class="flex flex-col gap-2 p-4" [title]="project.name">
+                        <a [routerLink]="['/p', project.key, 'board']" class="flex flex-col gap-2 p-4" [hlmTooltip]="project.name">
                             <span class="h-1.5 w-10 rounded-full" [style.background]="project.color"></span>
                             <span class="font-mono text-2xl font-bold">{{ project.key }}</span>
                             <span class="truncate text-sm opacity-70">{{ project.name }}</span>
                         </a>
                         <div class="absolute right-2 top-2 flex gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100">
                             <button hlmBtn variant="ghost" size="icon-sm" type="button" (click)="form.set(project)"
-                                [attr.aria-label]="'Editar ' + project.key" title="Editar"><ng-icon name="lucidePencil" /></button>
+                                [attr.aria-label]="'Editar ' + project.key" hlmTooltip="Editar"><ng-icon name="lucidePencil" /></button>
                             <button hlmBtn variant="ghost" size="icon-sm" type="button" (click)="remove(project)" class="text-destructive"
-                                [attr.aria-label]="'Excluir ' + project.key" title="Excluir"><ng-icon name="lucideTrash2" /></button>
+                                [attr.aria-label]="'Excluir ' + project.key" hlmTooltip="Excluir"><ng-icon name="lucideTrash2" /></button>
                         </div>
                     </div>
                 }
@@ -32,7 +32,7 @@
             } @else {
                 <button hlmBtn variant="outline" type="button" (click)="form.set('new')"
                     class="h-auto min-h-28 rounded-xl border-2 border-dashed opacity-70 hover:opacity-100"
-                    aria-label="Novo projeto" title="Novo projeto"><ng-icon name="lucidePlus" size="28" /></button>
+                    aria-label="Novo projeto" hlmTooltip="Novo projeto"><ng-icon name="lucidePlus" size="28" /></button>
             }
         </div>
     }

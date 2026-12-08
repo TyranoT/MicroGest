@@ -90,7 +90,7 @@ describe('IssueForm', () => {
     await render({ mode: 'edit', projectKey: 'MG', issueId: r.issue.id });
 
     expect((byLabel('Título') as HTMLInputElement).value).toBe('Antigo');
-    expect(byLabel('História').getAttribute('aria-pressed')).toBe('true');
+    expect((el.querySelector('button[aria-label="História"]') as HTMLElement).getAttribute('aria-pressed')).toBe('true');
     expect(el.textContent).toContain('MG-1');
 
     await typeTitle('Novo');

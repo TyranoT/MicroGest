@@ -1,3 +1,4 @@
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -15,7 +16,7 @@ import { IssueCard } from './issue-card/issue-card';
 @Component({
   viewProviders: [provideIcons({ lucidePlus })],
   selector: 'app-board',
-  imports: [NgIcon, HlmButton, CdkDropListGroup, CdkDropList, CdkDrag, CdkDragPlaceholder, IssueCard],
+  imports: [HlmTooltip, NgIcon, HlmButton, CdkDropListGroup, CdkDropList, CdkDrag, CdkDragPlaceholder, IssueCard],
   templateUrl: './board.html',
   styleUrl: './board.css',
 })

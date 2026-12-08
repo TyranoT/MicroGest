@@ -64,7 +64,7 @@ describe('Projects', () => {
     await click('Novo projeto');
     await fillAndSave('Outro', 'MG');
 
-    const warning = el.querySelector('[title="Chave já usada"]');
+    const warning = el.querySelector('[aria-label="Chave já usada"]');
     expect(warning?.textContent).toContain('⚠');
     expect(router.navigate).not.toHaveBeenCalled();
   });
@@ -73,7 +73,7 @@ describe('Projects', () => {
     await render();
     await click('Criar primeiro projeto');
     await fillAndSave('X', 'M1');
-    expect(el.querySelector('[title="2 a 5 letras"]')).not.toBeNull();
+    expect(el.querySelector('[aria-label="2 a 5 letras"]')).not.toBeNull();
   });
 
   it('lista os projetos com chave e nome', async () => {

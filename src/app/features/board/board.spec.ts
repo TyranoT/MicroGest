@@ -56,7 +56,7 @@ describe('Board', () => {
     expect(column('todo').querySelector('[data-count]')?.textContent?.trim()).toBe('2');
     expect(column('doing').querySelector('[data-count]')?.textContent?.trim()).toBe('0');
     expect(column('done').querySelector('[data-count]')?.textContent?.trim()).toBe('1');
-    expect(column('todo').querySelector('[title="A fazer"]')?.textContent).toContain('○');
+    expect(column('todo').querySelector('[aria-label="A fazer"]')?.textContent).toContain('○');
   });
 
   it('o card mostra a chave, o tipo e a prioridade com tooltip', async () => {
@@ -64,8 +64,8 @@ describe('Board', () => {
     await fixture.whenStable();
     const card = column('todo').querySelector('[data-issue]') as HTMLElement;
     expect(card.textContent).toContain('MG-1');
-    expect(card.querySelector('[title="Tarefa"]')?.textContent).toContain('◆');
-    expect(card.querySelector('[title="Média"]')?.textContent).toContain('=');
+    expect(card.querySelector('[aria-label="Tarefa"]')?.textContent).toContain('◆');
+    expect(card.querySelector('[aria-label="Média"]')?.textContent).toContain('=');
   });
 
   it('com busca, mostra só as issues filtradas e desliga o arrastar', async () => {

@@ -1,3 +1,4 @@
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCheck, lucideX } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -19,7 +20,7 @@ const ERROR_TEXT: Record<ProjectError, string> = {
 @Component({
   viewProviders: [provideIcons({ lucideCheck, lucideX })],
   selector: 'app-project-form',
-  imports: [NgIcon, HlmButton, HlmInput, ReactiveFormsModule],
+  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, ReactiveFormsModule],
   templateUrl: './project-form.html',
 })
 export class ProjectForm implements OnInit {

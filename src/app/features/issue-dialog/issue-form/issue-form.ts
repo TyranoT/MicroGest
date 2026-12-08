@@ -1,3 +1,4 @@
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCheck, lucideTrash2, lucideX } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -24,7 +25,7 @@ function options<T extends string>(meta: Record<T, SymbolMeta>): { value: T; met
 @Component({
   viewProviders: [provideIcons({ lucideCheck, lucideTrash2, lucideX })],
   selector: 'app-issue-form',
-  imports: [NgIcon, HlmButton, HlmInput, HlmTextarea, ReactiveFormsModule, LabelInput],
+  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, HlmTextarea, ReactiveFormsModule, LabelInput],
   templateUrl: './issue-form.html',
   styleUrl: './issue-form.css',
 })

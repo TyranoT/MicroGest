@@ -1,3 +1,4 @@
+import { HlmTooltip } from '@spartan-ng/helm/tooltip';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideFolderKanban, lucidePlus, lucideSearch } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -11,7 +12,7 @@ import { IssueDialog } from '../../../../features/issue-dialog/issue-dialog.serv
 
 @Component({
   viewProviders: [provideIcons({ lucideChevronDown, lucideFolderKanban, lucidePlus, lucideSearch })],
-  imports: [NgIcon, HlmButton, HlmInput, RouterLink, CdkMenuTrigger, CdkMenu, CdkMenuItem],
+  imports: [HlmTooltip, NgIcon, HlmButton, HlmInput, RouterLink, CdkMenuTrigger, CdkMenu, CdkMenuItem],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',

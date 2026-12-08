@@ -4,20 +4,20 @@
     @if (labels().length) {
         <div class="mb-2 flex flex-wrap gap-1">
             @for (label of labels(); track label) {
-                <span class="rounded px-1.5 text-xs" [class]="label | labelColor" [title]="label">#{{ label }}</span>
+                <span class="rounded px-1.5 text-xs" [class]="label | labelColor" [hlmTooltip]="label">#{{ label }}</span>
             }
             @if (hiddenLabels() > 0) {
-                <span class="text-xs opacity-60" [title]="issue().labels.join(', ')">+{{ hiddenLabels() }}</span>
+                <span class="text-xs opacity-60" [hlmTooltip]="issue().labels.join(', ')" [attr.aria-label]="issue().labels.join(', ')">+{{ hiddenLabels() }}</span>
             }
         </div>
     }
 
     <div class="flex items-center justify-between text-xs">
         <span class="flex items-center gap-1 opacity-80">
-            <span [class]="type().colorClass" [title]="type().label" [attr.aria-label]="type().label">{{ type().symbol }}</span>
+            <span [class]="type().colorClass" [hlmTooltip]="type().label" [attr.aria-label]="type().label">{{ type().symbol }}</span>
             <span class="font-mono">{{ key() }}</span>
         </span>
-        <span class="font-bold" [class]="priority().colorClass" [title]="priority().label"
+        <span class="font-bold" [class]="priority().colorClass" [hlmTooltip]="priority().label"
             [attr.aria-label]="priority().label">{{ priority().symbol }}</span>
     </div>
 </div>
